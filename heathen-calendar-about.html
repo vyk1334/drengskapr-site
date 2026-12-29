@@ -3,7 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About & FAQ — Heathen Lunisolar Calendar</title>
+<title>About &amp; FAQ — Heathen Lunisolar Calendar</title>
+<meta name="description" content="About the Heathen Lunisolar Calendar by Sigulfr Silfrakkason, published by Drengskapr Viking Spirit.">
+<link rel="canonical" href="https://www.drengskaprvikingspirit.com/heathen-calendar-about.html">
+<meta property="og:title" content="About the Heathen Lunisolar Calendar">
+<meta property="og:description" content="How the Heathen Lunisolar Calendar works, including months, blóts, and both hemispheres.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.drengskaprvikingspirit.com/heathen-calendar-about.html">
+<meta property="og:image" content="https://www.drengskaprvikingspirit.com/assets/books/huskarls-code-og.jpg">
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  try {
+    var stored = localStorage.getItem("dvs-theme");
+    var theme = stored === "light" || stored === "dark"
+      ? stored
+      : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    root.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <style>
@@ -126,6 +148,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
   .feature-grid,.coming-soon-grid{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="assets/calendar-theme.css">
 </head>
 <body>
 
@@ -133,7 +156,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 <header id="app-header">
   <div class="header-runes">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ</div>
   <div class="header-inner">
-    <div style="flex:1"></div>
+    <div class="header-tools"><a class="calendar-home-link" href="index.html">Home</a></div>
     <div style="text-align:center">
       <div class="header-title">Heathen Lunisolar Calendar</div>
       <div class="header-subtitle">The Old Ways, Reckoned by Sun and Moon</div>
@@ -141,7 +164,8 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     <div style="flex:1;display:flex;justify-content:flex-end">
       <div class="header-nav">
         <a href="heathen-calendar-v1.html">Calendar</a>
-        <a href="about.html" class="active">About & FAQ</a>
+        <a href="heathen-calendar-about.html" class="active">About &amp; FAQ</a>
+        <button class="calendar-theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">Theme</button>
       </div>
     </div>
   </div>
@@ -161,7 +185,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
   <div class="section">
     <div class="section-divider"><span class="section-title">About This Calendar</span></div>
     <div class="prose">
-      <p>This calendar is an original creation by <strong>S. Holt</strong>, developed over several years of research into pre-Christian Northern European timekeeping. It is not a recreation of any single historical calendar — no such complete record survives — but rather a thoughtful synthesis of available academic work, linguistic sources, and the internal logic of a lunisolar system.</p>
+      <p>This calendar is an original creation by <strong>Sigulfr Silfrakkason</strong>, developed over several years of research into pre-Christian Northern European timekeeping. It is not a recreation of any single historical calendar — no such complete record survives — but rather a thoughtful synthesis of available academic work, linguistic sources, and the internal logic of a lunisolar system.</p>
       <p>The core idea is simple: the ancestors of the Norse, Germanic, and Anglo-Saxon peoples tracked time by the moon, not the sun. Each month began with the first visible crescent — what this calendar calls the <strong>"spark"</strong> of the new moon — and the great seasonal festivals were tied to the full moon following each solstice or equinox. This calendar standardises the spark as <strong>two days after the astronomical new moon</strong>, making it reproducible and consistent across years.</p>
       <p>The calendar is published by <strong>Drengskapr Viking Spirit, LLC</strong> and is offered freely in this form. A full-featured version with calendar integration, event tracking, and customisation is in development.</p>
     </div>
@@ -239,32 +263,32 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     <div class="section-divider"><span class="section-title">What's Available Now</span></div>
     <div class="feature-grid">
       <div class="feature-card">
-        <span class="feature-card-icon">📅</span>
+        <span class="feature-card-icon" aria-hidden="true">ᛏ</span>
         <div class="feature-card-title">Four Views</div>
         <div class="feature-card-body">Day, Week, Month, and Year views. Navigate by day, week, or lunar month. Jump to any date instantly.</div>
       </div>
       <div class="feature-card">
-        <span class="feature-card-icon">🌕</span>
+        <span class="feature-card-icon" aria-hidden="true">ᛗ</span>
         <div class="feature-card-title">Accurate Moon Phases</div>
         <div class="feature-card-body">Full moon dates are calculated astronomically using the Jean Meeus algorithm — not approximated. Accurate for any year.</div>
       </div>
       <div class="feature-card">
-        <span class="feature-card-icon">🔥</span>
+        <span class="feature-card-icon" aria-hidden="true">ᚠ</span>
         <div class="feature-card-title">All Four Blóts</div>
         <div class="feature-card-body">Winter Nights, Yule/Midwinter, Sigurblót, and Midsummer are marked correctly each year, with their 3-day windows highlighted.</div>
       </div>
       <div class="feature-card">
-        <span class="feature-card-icon">☀️</span>
+        <span class="feature-card-icon" aria-hidden="true">ᛋ</span>
         <div class="feature-card-title">Solstices &amp; Equinoxes</div>
         <div class="feature-card-body">The four solar turning points are marked on the calendar each year, showing the astronomical basis for each blót.</div>
       </div>
       <div class="feature-card">
-        <span class="feature-card-icon">🌍</span>
+        <span class="feature-card-icon" aria-hidden="true">ᛖ</span>
         <div class="feature-card-title">Both Hemispheres</div>
         <div class="feature-card-body">Southern Hemisphere users can flip the calendar — seasons and blóts invert correctly. Sumarauki becomes Vetrauki.</div>
       </div>
       <div class="feature-card">
-        <span class="feature-card-icon">🖨️</span>
+        <span class="feature-card-icon" aria-hidden="true">ᛒ</span>
         <div class="feature-card-title">Print to PDF</div>
         <div class="feature-card-body">Print a full year to PDF from the Year view — one month per page, landscape, with all dates, events, and blóts included.</div>
       </div>
@@ -327,7 +351,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="faq-item">
         <div class="faq-q">
           <span class="faq-q-text">Is this calendar historically accurate?</span>
-          <span class="faq-chevron">▸</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
         </div>
         <div class="faq-a">
           <p>It is as historically grounded as the surviving evidence allows, while also being practical and usable. No complete pre-Christian Northern European lunisolar calendar has survived — what we have are fragments: month names recorded by later Christian scholars, references to seasonal festivals in the sagas, and descriptions of the blót calendar in Snorri's Ynglinga saga and similar sources.</p>
@@ -338,7 +362,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="faq-item">
         <div class="faq-q">
           <span class="faq-q-text">Why do the blót dates change every year?</span>
-          <span class="faq-chevron">▸</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
         </div>
         <div class="faq-a">
           <p>Because they are tied to the moon, not to a fixed date on the solar calendar. The full moon of a given lunar month falls on a different Gregorian date each year — just as Easter (which also follows a lunisolar calculation) shifts around the calendar.</p>
@@ -349,7 +373,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="faq-item">
         <div class="faq-q">
           <span class="faq-q-text">What is a blót?</span>
-          <span class="faq-chevron">▸</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
         </div>
         <div class="faq-a">
           <p>A blót (pronounced roughly "bloat," from Old Norse) is a sacrificial offering or sacred feast. In pre-Christian Norse and Germanic practice, the blóts were the great communal religious gatherings of the year — occasions for sacrifice to the gods, feasting, drinking, and renewing bonds between the community and the divine.</p>
@@ -360,7 +384,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="faq-item">
         <div class="faq-q">
           <span class="faq-q-text">What is the "spark" of the month?</span>
-          <span class="faq-chevron">▸</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
         </div>
         <div class="faq-a">
           <p>The spark is Day 1 of each Heathen month — the beginning of the new lunar cycle. Historically, a new month likely began when the first thin crescent of the new moon was visible after the dark of the moon. This calendar standardises that as two days after the astronomical new moon (the moment of exact conjunction, when the moon is invisible), which reliably corresponds to when the crescent first becomes visible to the naked eye.</p>
@@ -370,7 +394,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="faq-item">
         <div class="faq-q">
           <span class="faq-q-text">Why are there sometimes 13 months?</span>
-          <span class="faq-chevron">▸</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
         </div>
         <div class="faq-a">
           <p>The lunar year (12 lunar months) is about 11 days shorter than the solar year. Without correction, the lunar calendar would drift backward through the seasons — Winter Nights would eventually fall in summer. To prevent this, roughly every two and a half years an extra month is inserted. This is called intercalation, and virtually all historical lunisolar calendars (Hebrew, Babylonian, Celtic) use the same technique.</p>
@@ -381,7 +405,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="faq-item">
         <div class="faq-q">
           <span class="faq-q-text">Does this work for the Southern Hemisphere?</span>
-          <span class="faq-chevron">▸</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
         </div>
         <div class="faq-a">
           <p>Yes. Toggle the hemisphere selector in the toolbar. The calendar inverts the seasons completely: what triggers Winter Nights in the north (the Autumnal Equinox) is the Spring Equinox in the south, so the year begins in April rather than October. Midsummer falls in January, Yule in July. The moon phases are identical in both hemispheres — only the seasonal associations and blót triggers change.</p>
@@ -391,7 +415,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="faq-item">
         <div class="faq-q">
           <span class="faq-q-text">Do I have to be a Heathen or Norse Pagan to use this?</span>
-          <span class="faq-chevron">▸</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
         </div>
         <div class="faq-a">
           <p>Not at all. This calendar will be useful to anyone interested in pre-Christian Northern European traditions, folk practices, ancestral timekeeping, or simply a different way of orienting to the year. Many users find that living by the moon — watching it grow and fade each month, knowing which blót is approaching — changes how they experience time in a meaningful way, regardless of their specific spiritual practice.</p>
@@ -401,7 +425,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="faq-item">
         <div class="faq-q">
           <span class="faq-q-text">How is the moon calculated?</span>
-          <span class="faq-chevron">▸</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
         </div>
         <div class="faq-a">
           <p>New moon and full moon dates are calculated using the astronomical algorithms published by Jean Meeus in <em>Astronomical Algorithms</em> (2nd ed., 1998) — the same methods used by planetarium software and astronomical organisations. The solstice and equinox dates use Meeus's Chapter 27 method. All calculations happen in your browser with no external data source required, and are accurate for any year from roughly 1000 CE to 3000 CE.</p>
@@ -411,7 +435,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="faq-item">
         <div class="faq-q">
           <span class="faq-q-text">Will there be a phone app?</span>
-          <span class="faq-chevron">▸</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
         </div>
         <div class="faq-a">
           <p>Yes, that is planned. iOS and Android apps are on the roadmap, to be released after the full web version launches. The apps will share the same calendar engine and data as the web version, so everything stays in sync.</p>
@@ -421,22 +445,21 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="faq-item">
         <div class="faq-q">
           <span class="faq-q-text">How can I support this project?</span>
-          <span class="faq-chevron">▸</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
         </div>
         <div class="faq-a">
           <p>The best thing you can do right now is share the calendar with people who might find it useful — other Heathens, practitioners, students of Norse history, or anyone drawn to the old ways. The more people who use it and give feedback, the better it gets.</p>
-          <p>If you'd like to support the creator directly: <strong>Venmo: @SHolt45 · PayPal: @Holt45</strong></p>
-          <p>Paid subscription tiers are coming — they will fund ongoing development, server costs, and the mobile apps.</p>
+                    <p>Paid subscription tiers are coming — they will fund ongoing development, server costs, and the mobile apps.</p>
         </div>
       </div>
 
       <div class="faq-item">
         <div class="faq-q">
           <span class="faq-q-text">Who made this?</span>
-          <span class="faq-chevron">▸</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
         </div>
         <div class="faq-a">
-          <p>The Heathen Lunisolar Calendar was created by <strong>S. Holt</strong> and is published by <strong>Drengskapr Viking Spirit, LLC</strong>. Drengskapr (Old Norse for the quality of being a true, honourable, courageous person — a drengr) is dedicated to authentic engagement with Northern European heritage and spiritual tradition. This calendar is one of several projects in development under that banner.</p>
+          <p>The Heathen Lunisolar Calendar was created by <strong>Sigulfr Silfrakkason</strong> and is published by <strong>Drengskapr Viking Spirit, LLC</strong>. Drengskapr (Old Norse for the quality of being a true, honourable, courageous person — a drengr) is dedicated to authentic engagement with Northern European heritage and spiritual tradition. This calendar is one of several projects in development under that banner.</p>
         </div>
       </div>
 
@@ -447,7 +470,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
   <div class="cta-band">
     <div class="cta-title">Ready to Reckon by the Old Way?</div>
     <div class="cta-body">The calendar is free to use, works in your browser, supports both hemispheres, and requires no account or download. Open it and find out what moon you're living under.</div>
-    <a href="heathen-calendar-v1.html" class="cta-btn">Open the Calendar ✦</a>
+    <a href="heathen-calendar-v1.html" class="cta-btn">Open the Calendar</a>
   </div>
 
 </div>
@@ -456,7 +479,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 <!-- ═══════════ FOOTER ═══════════ -->
 <footer id="app-footer">
   <div class="footer-quote">"The sun, the sister of the moon, from the south her right hand cast over heaven's rim; no knowledge she had where her home should be, the moon knew not what might was his, the stars knew not where their stations were."</div>
-  <div class="footer-credit">— Völuspá, Stanza 5 · Calendar system by S. Holt</div>
+  <div class="footer-credit">— Völuspá, Stanza 5 · Calendar system by Sigulfr Silfrakkason</div>
   <div class="footer-copy">&copy; <span id="copy-year"></span> Drengskapr Viking Spirit, LLC · All Rights Reserved</div>
 </footer>
 
@@ -476,5 +499,6 @@ document.querySelectorAll('.faq-q').forEach(q => {
   });
 });
 </script>
+<script src="assets/main.js"></script>
 </body>
 </html>
