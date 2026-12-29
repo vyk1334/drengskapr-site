@@ -398,15 +398,15 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
     flex-direction:column!important;
     gap:.5mm!important;
   }
-  .event-tag{
+  /* Override the theme font size on paper and keep long observances readable. */
+  .cal-grid .event-tag{
     font-family:'Cinzel',serif!important;
-    font-size:5pt!important;
+    font-size:8pt!important;
     letter-spacing:.04em!important;
     padding:.4mm 1mm!important;
     border-radius:1pt!important;
-    white-space:nowrap!important;
-    overflow:hidden!important;
-    text-overflow:ellipsis!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere;
     text-transform:uppercase!important;
     display:block!important;
   }
@@ -431,6 +431,79 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
     color:#3a6020!important;
     border:0.5pt solid rgba(80,140,60,.3)!important;
   }
+}
+
+/* Month and Year share the same screen grid. Keep print labels intact. */
+button.cal-cell {
+  appearance:none; border-top:0; border-left:0;
+  display:flex; flex-direction:column; text-align:left; font:inherit;
+  color:inherit; cursor:pointer;
+}
+button.month-name{appearance:none;background:none;border:0;text-align:inherit;cursor:pointer}
+button.month-name:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px}
+.cal-cell:focus-visible,.blot-chip:focus-visible{outline:2px solid var(--color-focus);outline-offset:-3px}
+button.blot-chip{background:none;border:0;font:inherit}
+.cal-cell .cell-events{width:100%}
+.compact-label,.event-mark,.event-key{display:none}
+@media screen {
+  button.cal-cell{min-width:0}
+  .dow-row,.cal-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .cal-grid .event-tag{white-space:normal;overflow-wrap:anywhere}
+  .cal-cell.today{box-shadow:inset 0 0 0 2px var(--gold)}
+}
+@media screen and (max-width:900px) {
+  #blots-strip{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    padding:.35rem .6rem;gap:.25rem .45rem;
+  }
+  #blots-strip .strip-label{display:none}
+  #blots-strip .blot-chip{
+    min-height:48px;justify-content:center;min-width:0;
+    padding:.25rem;background:var(--color-bg);border-radius:3px;
+  }
+  .blot-chip-name{letter-spacing:.025em;line-height:1.2;overflow-wrap:anywhere}
+  .month-header{display:block;text-align:center;padding:.8rem .4rem}
+  .month-name sup{display:block;color:var(--color-muted);letter-spacing:.08em;margin:.28rem 0;line-height:1.25}
+  .month-meta{text-align:center}
+  .cal-grid .cal-cell{min-height:76px;padding:.38rem .08rem;align-items:center;text-align:center;gap:.18rem}
+  .dow-cell{letter-spacing:0}
+  .cal-grid .moon-symbol,.cal-grid .event-tag,.long-label{display:none}
+  .cal-grid .cell-events,.event-key{
+    display:flex;flex-flow:row wrap;align-items:center;justify-content:center;
+    gap:.15rem;margin-top:0;
+  }
+  .event-key{font-size:.9rem;gap:.2rem .75rem;margin:.4rem 0 .65rem;color:var(--text-body)}
+  .event-key > span{white-space:nowrap}
+  .event-mark,.compact-label{display:inline}
+  :root{--dot-blot:#ffabb8;--dot-sun:#ffda80;--dot-equinox:#a4dba3}
+  :root[data-theme="light"]{--dot-blot:#831d34;--dot-sun:#795000;--dot-equinox:#285433}
+  .event-mark{font:1rem/1 system-ui,sans-serif;color:var(--color-text)}
+  .event-mark.blot{color:var(--dot-blot);font-size:.8rem}
+  .blot-main .event-mark.blot{font-size:1.1rem}
+  .event-mark.solstice{color:var(--dot-sun)}
+  .event-mark.equinox{color:var(--dot-equinox)}
+  .month-nav button.tbtn{min-height:44px;padding:.4rem .35rem;letter-spacing:0}
+  .month-nav{align-items:stretch}
+  #toolbar button,#year-select{min-height:42px}
+}
+@media screen and (max-width:600px) {
+  #calendar-container{padding:.6rem .35rem 1.5rem}
+  #toolbar{padding:.4rem;gap:.35rem}
+  .toolbar-left,.toolbar-right{width:100%;justify-content:center;gap:.35rem}
+  .toolbar-left .tbtn,.view-tabs button,.hem-toggle button{padding:.32rem .4rem;letter-spacing:0}
+  .view-tabs,.hem-toggle{flex:auto}
+  .view-tabs button,.hem-toggle button{flex:1}
+  #year-ctrl label,.greg-year{display:none}
+  #year-select{padding:.3rem .4rem}
+  .month-nav button.tbtn{padding:.3rem .15rem;flex:1}
+  .month-nav #month-today-btn{flex:2.4}
+  .month-summary{flex-wrap:wrap;gap:.2rem}
+  .cal-grid .day-heathen{font-size:1.05rem}
+  .day-greg{letter-spacing:-.025em}
+}
+@media screen and (min-width:901px) and (max-width:1100px) {
+  .cal-grid .event-tag{letter-spacing:0;padding-inline:.1rem}
+  .cal-grid .cal-cell{padding-inline:.25rem}
 }
 </style>
 <link rel="stylesheet" href="assets/calendar-theme.css">
@@ -704,12 +777,50 @@ function getCurrentHYForDate(jd,hem){
 /* ════════════════════════════════════════════
    VIEW: MONTH
    ════════════════════════════════════════════ */
+const eventSymbols={blot:'◆','full-moon':'○',solstice:'☀︎',equinox:'◐'};
+function eventMark(type){
+  return `<span aria-hidden="true" class="event-mark ${type}">${eventSymbols[type]}</span>`;
+}
+function eventKey(){
+  const labels={blot:'Blót','full-moon':'Full Moon',solstice:'Solstice',equinox:'Equinox'};
+  return '<div class="event-key">'+Object.entries(labels).map(([type,label])=>
+    `<span>${eventMark(type)} ${label}</span>`).join('')+'</div>';
+}
+
+// Render both grids identically. The accessible name retains the full date and every event.
+function calendarCells(month,data,today){
+  const empty='<div class="cal-cell empty"></div>';
+  const offset=jdDow(month.startJD);
+  let html=empty.repeat(offset);
+  for(let day=1;day<=month.length;day++){
+    const jd=month.startJD+day-1;
+    const date=jdToDate(jd);
+    const events=getEventsForJD(jd,data);
+    const blot=events.find(e=>e.type==='blot');
+    const isToday=Math.abs(jd-today)<0.5;
+    let cls='cal-cell '+month.season+'-day';
+    if(blot)cls+=blot.isMain?' blot-day blot-main':' blot-day';
+    if(isToday)cls+=' today';
+    const label=[month.name+' '+day,DOW_FULL[jdDow(jd)],fmtGreg(jd),
+      ...events.map(e=>e.name+(e.isMain?' (main day)':''))].join(', ');
+    html+=`<button type="button" class="${cls}" data-jd="${jd}" aria-label="${label}"${isToday?' aria-current="date"':''}>
+      <span class="day-heathen">${day}</span>
+      <span class="day-greg">${date.month}/${date.day}<span class="greg-year">/${date.year}</span></span>`;
+    if(events.some(e=>e.type==='full-moon'))html+='<span class="moon-symbol">FM</span>';
+    if(events.length){
+      html+='<span class="cell-events">';
+      for(const e of events)html+=eventMark(e.type)+`<span class="event-tag ${e.type}">${e.name}</span>`;
+      html+='</span>';
+    }
+    html+='</button>';
+  }
+  return html+empty.repeat((7-(offset+month.length)%7)%7);
+}
+
 function renderMonthView(data,focusJD){
   const todayJDV=todayJD();
   let month=findMonthForJD(focusJD,data);
   if(!month)month=data.yearMonths[0];
-  const monthLength=month.length;
-  const startDOW=jdDow(month.startJD);
   const seasonTag=month.intercalary?'intercalary':month.season;
   const seasonLabel=month.intercalary?'Intercalary':(month.season==='winter'?'Winter Half':'Summer Half');
   const cls=month.intercalary?'intercalary-month':(month.season==='winter'?'winter-month':'summer-month');
@@ -717,12 +828,15 @@ function renderMonthView(data,focusJD){
   const totalMonths=data.yearMonths.length;
   const prevMonth=data.yearMonths[monthPos-2]||null;
   const nextMonth=data.yearMonths[monthPos]||null;
+  // Keep the short visible labels, but announce destinations across year boundaries.
+  const prevDestination=prevMonth ?? computeHeathenYear(data.gregorianYear-1,data.hemisphere).yearMonths.at(-1);
+  const nextDestination=nextMonth ?? computeHeathenYear(data.gregorianYear+1,data.hemisphere).yearMonths[0];
   const prevLabel=prevMonth?`◂ ${prevMonth.name}`:'◂ Prev';
   const nextLabel=nextMonth?`${nextMonth.name} ▸`:'Next ▸';
   const endYear=jdToDate(data.yearMonths[totalMonths-1].endJD).year;
   const wrap=document.createElement('div');
   wrap.innerHTML=`
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;padding:0 .1rem">
+    <div class="month-summary" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;padding:0 .1rem">
       <span style="font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.15em;color:var(--text-muted);text-transform:uppercase">Month ${monthPos} of ${totalMonths}</span>
       <span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.78rem;color:var(--text-muted)">${data.gregorianYear}–${String(endYear).slice(-2)} Heathen Year${data.is13Month?' · 13-Month Year':''}</span>
     </div>
@@ -735,40 +849,19 @@ function renderMonthView(data,focusJD){
         </div>
       </div>
       <div class="dow-row">${DOW_SHORT.map(d=>`<div class="dow-cell">${d}</div>`).join('')}</div>
-      <div class="cal-grid" id="month-grid"></div>
+      <div class="cal-grid" id="month-grid">${calendarCells(month,data,todayJDV)}</div>
     </div>
-    <div style="display:flex;justify-content:space-between;margin-top:.75rem;gap:.5rem">
-      <button class="tbtn" id="month-prev-btn">${prevLabel}</button>
-      <button class="tbtn accent" id="month-today-btn" style="display:${(todayJDV>=month.startJD&&todayJDV<month.endJD)?'none':'block'}">↩ Current Month</button>
-      <button class="tbtn" id="month-next-btn">${nextLabel}</button>
+    ${eventKey()}
+    <div class="month-nav" style="display:flex;justify-content:space-between;margin-top:.75rem;gap:.5rem">
+      <button class="tbtn" id="month-prev-btn" aria-label="Previous month: ${prevDestination.name}"><span class="long-label">${prevLabel}</span><span class="compact-label">◂ Prev</span></button>
+      <button class="tbtn accent" id="month-today-btn" style="display:${(todayJDV>=month.startJD&&todayJDV<month.endJD)?'none':'block'}"><span class="long-label">↩ </span>Current Month</button>
+      <button class="tbtn" id="month-next-btn" aria-label="Next month: ${nextDestination.name}"><span class="long-label">${nextLabel}</span><span class="compact-label">Next ▸</span></button>
     </div>
   `;
-  const grid=wrap.querySelector('#month-grid');
-  for(let e=0;e<startDOW;e++){const el=document.createElement('div');el.className='cal-cell empty';grid.appendChild(el)}
-  for(let d=1;d<=monthLength;d++){
-    const cellJD=month.startJD+d-1;
-    const evts=getEventsForJD(cellJD,data);
-    const isToday=Math.abs(cellJD-todayJDV)<0.5;
-    const hasBlotMain=evts.some(e=>e.type==='blot'&&e.isMain);
-    const hasBlot=evts.some(e=>e.type==='blot');
-    const hasFM=evts.some(e=>e.type==='full-moon');
-    const gregD=jdToDate(cellJD);
-    let cc='cal-cell '+(month.season)+'-day';
-    if(hasBlotMain)cc+=' blot-day blot-main';
-    else if(hasBlot)cc+=' blot-day';
-    if(isToday)cc+=' today';
-    const cell=document.createElement('div');
-    cell.className=cc;
-    cell.dataset.jd=cellJD;
-    let html=`<span class="day-heathen">${d}</span><span class="day-greg">${gregD.month}/${gregD.day}/${gregD.year}</span>`;
-    if(hasFM)html+=`<span class="moon-symbol">FM</span>`;
-    if(evts.length){html+=`<div class="cell-events">`;for(const ev of evts){html+=`<div class="event-tag ${ev.type==='full-moon'?'full-moon':ev.type}">${ev.name}</div>`}html+=`</div>`}
-    cell.innerHTML=html;
-    cell.addEventListener('click',()=>{state.focusJD=cellJD;setView('day')});
-    grid.appendChild(cell);
-  }
-  const used=startDOW+monthLength;const rem=7-(used%7);
-  if(rem<7)for(let e=0;e<rem;e++){const el=document.createElement('div');el.className='cal-cell empty';grid.appendChild(el)}
+  wrap.querySelector('#month-grid').addEventListener('click',e=>{
+    const cell=e.target.closest('[data-jd]');
+    if(cell){state.focusJD=Number(cell.dataset.jd);setView('day')}
+  });
   wrap.querySelector('#month-prev-btn').addEventListener('click',()=>{
     const prevJD=prevMonth?prevMonth.startJD+5:month.startJD-1;
     state.focusJD=prevJD;
@@ -934,6 +1027,7 @@ function renderYearView(data){
   `;
   hdr.querySelector('#print-year-btn').addEventListener('click',()=>window.print());
   wrap.appendChild(hdr);
+  hdr.insertAdjacentHTML('afterend',eventKey());
   const grid=document.createElement('div');
   grid.className='year-months-grid';
   for(const month of data.yearMonths){
@@ -942,47 +1036,15 @@ function renderYearView(data){
     card.className=`year-month-card ${cls}`;
 
     const monthLength=month.length;
-    const startDOW=jdDow(month.startJD);
     const seasonTag=month.intercalary?'intercalary':month.season;
     const seasonLabel=month.intercalary?'Intercalary':(month.season==='winter'?'Winter Half':'Summer Half');
     const gregStart=fmtGreg(month.startJD);
     const gregEnd=fmtGreg(month.endJD-1);
 
-    // Build full-detail cells matching month view exactly
-    let cellsHTML='';
-    // Empty prefix cells
-    for(let e=0;e<startDOW;e++) cellsHTML+=`<div class="cal-cell empty"></div>`;
-    // Day cells
-    for(let d=1;d<=monthLength;d++){
-      const cellJD=month.startJD+d-1;
-      const evts=getEventsForJD(cellJD,data);
-      const isToday=Math.abs(cellJD-todayJDV)<0.5;
-      const hasBlotMain=evts.some(e=>e.type==='blot'&&e.isMain);
-      const hasBlot=evts.some(e=>e.type==='blot');
-      const hasFM=evts.some(e=>e.type==='full-moon');
-      const gregD=jdToDate(cellJD);
-      let cc='cal-cell '+(month.season)+'-day';
-      if(hasBlotMain) cc+=' blot-day blot-main';
-      else if(hasBlot) cc+=' blot-day';
-      if(isToday) cc+=' today';
-      let cellContent=`<span class="day-heathen">${d}</span><span class="day-greg">${gregD.month}/${gregD.day}/${gregD.year}</span>`;
-      if(hasFM) cellContent+=`<span class="moon-symbol">FM</span>`;
-      if(evts.length){
-        cellContent+=`<div class="cell-events">`;
-        for(const ev of evts) cellContent+=`<div class="event-tag ${ev.type==='full-moon'?'full-moon':ev.type}">${ev.name}</div>`;
-        cellContent+=`</div>`;
-      }
-      cellsHTML+=`<div class="${cc}">${cellContent}</div>`;
-    }
-    // Trailing empty cells
-    const used=startDOW+monthLength;
-    const rem=7-(used%7);
-    if(rem<7) for(let e=0;e<rem;e++) cellsHTML+=`<div class="cal-cell empty"></div>`;
-
-    // Full month-view-identical structure inside each card
+    const cellsHTML=calendarCells(month,data,todayJDV);
     card.innerHTML=`
       <div class="month-header">
-        <div><div class="month-name">${month.name}<sup>${month.meaning}</sup></div></div>
+        <button type="button" class="month-name" aria-label="${month.name}, ${month.meaning}, open month">${month.name}<sup>${month.meaning}</sup></button>
         <div class="month-meta">
           <div class="month-greg-range">${gregStart} – ${gregEnd}</div>
           <div class="month-season-tag ${seasonTag}">${seasonLabel}</div>
@@ -1001,11 +1063,6 @@ function renderYearView(data){
       state.focusJD=month.startJD+Math.floor(monthLength/2);
       setView('month');
     });
-    // Store JD on each cell for click navigation
-    // (do it after innerHTML so we can query the cells)
-    const cells=card.querySelectorAll('.cal-cell:not(.empty)');
-    cells.forEach((cell,i)=>{cell.dataset.jd=month.startJD+i;});
-
     grid.appendChild(card);
   }
   wrap.appendChild(grid);
@@ -1019,7 +1076,8 @@ function updateBlotsStrip(data){
   const strip=document.getElementById('blots-strip');
   strip.innerHTML=`<span class="strip-label">Blots</span>`;
   for(const b of data.blots){
-    const chip=document.createElement('div');
+    const chip=document.createElement('button');
+    chip.type='button';
     chip.className='blot-chip';
     chip.innerHTML=`<span class="blot-chip-name">${b.name}</span><span class="blot-chip-date">${fmtGreg(b.jd)}</span>`;
     chip.addEventListener('click',()=>{state.focusJD=civilMidnight(b.jd);setView('day')});
