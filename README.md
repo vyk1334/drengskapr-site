@@ -1,4 +1,4 @@
-# Drengskapr Viking Spirit — Website
+# Drengskapr Viking Spirit website
 
 Static HTML/CSS/JS site for [Drengskapr Viking Spirit](https://www.drengskaprvikingspirit.com).
 
@@ -12,35 +12,33 @@ Static HTML/CSS/JS site for [Drengskapr Viking Spirit](https://www.drengskaprvik
 ├── about.html              # About / The Code of the Drengr
 ├── contact.html            # Contact Us
 ├── heathen-calendar-v1.html  # The Heathen Lunisolar Calendar app
+├── heathen-calendar-about.html  # Calendar About and FAQ
+├── CNAME                   # Custom domain for GitHub Pages
 ├── assets/
 │   ├── style.css           # Shared styles
 │   └── main.js             # Shared JS (nav, scroll reveal)
+├── CONTRIBUTING.md         # Branch and pull request workflow
 └── README.md
 ```
 
+## How changes are made
+
+`main` is production. Work happens on a short-lived branch and lands through a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Deployment
 
-### GitHub Pages
-1. Push this folder to a GitHub repository
-2. Go to **Settings → Pages**
-3. Set source to `main` branch, root `/`
-4. Your site will be live at `https://yourusername.github.io/repo-name`
+GitHub Actions publishes the site to GitHub Pages when a change is merged to `main`. The published files are the HTML pages, `assets/`, and `CNAME`. Repository notes and workflow files are not part of the public site.
 
-### Custom Domain
-1. Add a `CNAME` file to this folder containing your domain (e.g. `www.drengskaprvikingspirit.com`)
-2. In your domain registrar's DNS settings, add a CNAME record:
-   - Name: `www`
-   - Value: `yourusername.github.io`
-3. For the apex domain (`drengskaprvikingspirit.com`), add four A records pointing to GitHub's IPs:
+The custom domain remains `www.drengskaprvikingspirit.com`. Keep the `CNAME` file in the repository root.
+
+DNS still points at GitHub Pages:
+
+1. `www` is a CNAME record to the GitHub Pages host for this repository.
+2. The apex domain `drengskaprvikingspirit.com` uses GitHub Pages A records:
    - `185.199.108.153`
    - `185.199.109.153`
    - `185.199.110.153`
    - `185.199.111.153`
-
-### Netlify (Alternative — Recommended)
-1. Drag and drop this folder into [app.netlify.com/drop](https://app.netlify.com/drop)
-2. Or connect your GitHub repo in Netlify dashboard
-3. Set your custom domain in **Domain Management**
 
 ## Contact Form
 The contact form currently shows a success message client-side only. To make it actually send messages, replace the submit handler in `contact.html` with one of:
@@ -49,7 +47,7 @@ The contact form currently shows a success message client-side only. To make it 
 - **EmailJS**: Use the EmailJS SDK to send directly from the browser
 
 ## Notes
-- No build step required — pure HTML/CSS/JS
+- No build step required. The site is plain HTML, CSS, and JS.
 - All social links are live and correct
 - Copyright year auto-updates via JS
 - `heathen-calendar-v1.html` is the standalone calendar app (self-contained)

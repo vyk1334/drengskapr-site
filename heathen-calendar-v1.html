@@ -415,7 +415,7 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
 <body>
 
 <!-- ═══════════ HEADER ═══════════ -->
-<div id="app-header">
+<header id="app-header">
   <div class="header-runes">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ</div>
   <div class="header-inner">
     <div style="width:140px"></div>
@@ -427,31 +427,31 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
       <a href="heathen-calendar-about.html" style="font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.15em;color:var(--gold);text-decoration:none;text-transform:uppercase;border:1px solid var(--gold);padding:.28rem .7rem;transition:all .2s;white-space:nowrap" onmouseover="this.style.background='rgba(184,134,11,.15)'" onmouseout="this.style.background='transparent'">About & FAQ</a>
     </div>
   </div>
-</div>
+</header>
 
 <!-- ═══════════ TOOLBAR ═══════════ -->
 <div id="toolbar">
   <div class="toolbar-left">
-    <button class="tbtn" id="prev-btn">◂</button>
-    <button class="tbtn accent" id="today-btn">Today</button>
-    <button class="tbtn" id="next-btn">▸</button>
+    <button class="tbtn" id="prev-btn" type="button" aria-label="Previous">◂</button>
+    <button class="tbtn accent" id="today-btn" type="button">Today</button>
+    <button class="tbtn" id="next-btn" type="button" aria-label="Next">▸</button>
     <div id="year-ctrl" style="display:flex;align-items:center;gap:.4rem">
-      <span class="ctrl-label">Year</span>
-      <select id="year-select"></select>
+      <label class="ctrl-label" for="year-select">Year</label>
+      <select id="year-select" aria-label="Year"></select>
     </div>
   </div>
   <div class="toolbar-right">
     <div class="view-tabs">
-      <button id="tab-day">Day</button>
-      <button id="tab-week">Week</button>
-      <button id="tab-month" class="active">Month</button>
-      <button id="tab-year">Year</button>
+      <button id="tab-day" type="button">Day</button>
+      <button id="tab-week" type="button">Week</button>
+      <button id="tab-month" class="active" type="button">Month</button>
+      <button id="tab-year" type="button">Year</button>
     </div>
     <div class="hem-toggle">
-      <button id="hem-north" class="active">North</button>
-      <button id="hem-south">South</button>
+      <button id="hem-north" class="active" type="button">North</button>
+      <button id="hem-south" type="button">South</button>
     </div>
-    <button class="tbtn" id="export-btn" style="display:none"></button>
+    <button class="tbtn" id="export-btn" type="button" style="display:none" aria-hidden="true" tabindex="-1"></button>
   </div>
 </div>
 
@@ -459,16 +459,16 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
 <div id="blots-strip"><span class="strip-label">Blots</span></div>
 
 <!-- ═══════════ CALENDAR ═══════════ -->
-<div id="calendar-container">
+<main id="calendar-container">
   <div id="loading">
     <div class="loading-rune">ᛟ</div>
     <div class="loading-text">Reckoning the moons...</div>
   </div>
   <div id="view-root" style="display:none"></div>
-</div>
+</main>
 
 <!-- ═══════════ FOOTER ═══════════ -->
-<div id="app-footer">
+<footer id="app-footer">
   <div class="footer-quote">"The sun, the sister of the moon, from the south her right hand cast over heaven's rim; no knowledge she had where her home should be, the moon knew not what might was his, the stars knew not where their stations were."</div>
   <div class="footer-credit">— Völuspá, Stanza 5 · Calendar system by S. Holt</div>
   <div style="margin-top:.75rem;font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.15em;color:var(--gold);opacity:.5;text-transform:uppercase">
@@ -477,7 +477,7 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
   <div style="margin-top:.5rem;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.12em;color:var(--moon-silver);opacity:.35;text-transform:uppercase">
     &copy; <span id="copy-year"></span> Drengskapr Viking Spirit, LLC · All Rights Reserved
   </div>
-</div>
+</footer>
 
 <!-- v1: tier and export modals removed -->
 <div id="toast"></div>

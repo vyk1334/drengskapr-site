@@ -1,0 +1,5 @@
+node_modules/
+_site/
+screenshots/
+a11y-report.json
+.pa11yci.runtime.json

@@ -1,0 +1,17 @@
+{
+  "name": "drengskapr-site",
+  "private": true,
+  "description": "Check tools for the Drengskapr Viking Spirit static site. The site itself has no build step.",
+  "scripts": {
+    "validate:html": "node .github/scripts/validate-html.mjs",
+    "check:links:internal": "node .github/scripts/check-links.mjs --internal",
+    "check:links:external": "node .github/scripts/check-links.mjs --external",
+    "check:a11y": "node .github/scripts/run-a11y.mjs",
+    "screenshots": "node .github/scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "pa11y-ci": "5.0.0",
+    "playwright": "1.66.1",
+    "vnu-jar": "26.12.22"
+  }
+}
