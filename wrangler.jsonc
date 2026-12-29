@@ -3,6 +3,10 @@
   "name": "drengskapr-site",
   // Static assets only. Production stays on GitHub Pages.
   "compatibility_date": "2026-12-29",
+  // Assemble dist even if the Workers Builds CI build command is left empty.
+  "build": {
+    "command": "npm run build"
+  },
   // Keep the production workers.dev URL off. Version preview URLs stay on.
   "workers_dev": false,
   "preview_urls": true,
