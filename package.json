@@ -1,8 +1,10 @@
 {
   "name": "drengskapr-site",
   "private": true,
-  "description": "Check tools for the Drengskapr Viking Spirit static site. The site itself has no build step.",
+  "description": "Check tools and Cloudflare preview packaging for the Drengskapr Viking Spirit static site.",
   "scripts": {
+    "build": "node scripts/assemble-site.mjs dist",
+    "build:pages": "node scripts/assemble-site.mjs _site --cname",
     "validate:html": "node .github/scripts/validate-html.mjs",
     "check:links:internal": "node .github/scripts/check-links.mjs --internal",
     "check:links:external": "node .github/scripts/check-links.mjs --external",
@@ -12,6 +14,7 @@
   "devDependencies": {
     "pa11y-ci": "5.0.0",
     "playwright": "1.66.1",
-    "vnu-jar": "26.12.22"
+    "vnu-jar": "26.12.22",
+    "wrangler": "4.177.0"
   }
 }
