@@ -1,6 +1,8 @@
 /* Color-only theme overlay for the Heathen calendar pages.
    Month grid layout and calendar logic stay in the page files. */
 
+@import url("theme-toggle.css");
+
 :root {
   --color-bg: #0e1114;
   --color-surface: #1b1e21;
@@ -238,8 +240,7 @@ body::before,
 }
 
 .header-nav a,
-.calendar-home-link,
-.calendar-theme-toggle {
+.calendar-home-link {
   color: var(--color-text) !important;
   border-color: var(--color-border) !important;
   font-size: 0.875rem !important;
@@ -334,8 +335,7 @@ button.tbtn,
   flex-wrap: wrap;
 }
 
-.calendar-home-link,
-.calendar-theme-toggle {
+.calendar-home-link {
   font-family: "Cinzel", serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;

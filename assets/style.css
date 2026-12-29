@@ -1,6 +1,7 @@
 /* Drengskapr Viking Spirit: shared styles and dual theme */
 
 @import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap");
+@import url("theme-toggle.css");
 
 :root {
   --color-bg: #0e1114;
@@ -265,30 +266,6 @@ a {
 .nav-social a:hover,
 .footer-social a:hover {
   background: var(--color-surface);
-}
-
-.theme-toggle {
-  min-width: 44px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
-  cursor: pointer;
-  padding: 0.35rem 0.6rem;
-  font-family: "Cinzel", serif;
-  font-size: 0.875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.theme-toggle svg {
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
 }
 
 .nav-hamburger {
@@ -1342,14 +1319,6 @@ html.js .reveal.visible {
   .footer-book {
     flex-direction: column;
     text-align: center;
-  }
-
-  .theme-toggle-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
   }
 }
 
