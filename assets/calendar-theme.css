@@ -1,0 +1,417 @@
+/* Color-only theme overlay for the Heathen calendar pages.
+   Month grid layout and calendar logic stay in the page files. */
+
+:root {
+  --color-bg: #0e1114;
+  --color-surface: #1b1e21;
+  --color-text: #e7dbc9;
+  --color-muted: #c5bdb2;
+  --color-accent: #9c886b;
+  --color-link: #c5bdb2;
+  --color-button: #d8ccb9;
+  --color-button-text: #0e1114;
+  --color-border: #9c886b;
+  --color-focus: #e7dbc9;
+  --ink: #0e1114;
+  --parchment: #1b1e21;
+  --parchment-dark: #25292d;
+  --parchment-mid: #16191c;
+  --gold: #9c886b;
+  --gold-bright: #e7dbc9;
+  --gold-pale: #d8ccb9;
+  --text-body: #e7dbc9;
+  --text-muted: #c5bdb2;
+  --border: #9c886b;
+  --border-light: #3a3f44;
+  --moon-silver: #c5bdb2;
+  --cal-hover: #25292d;
+  --cal-today: #2a2e32;
+  --cal-blot: #2a2420;
+  --cal-blot-main: #332820;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --color-bg: #f1e9d6;
+    --color-surface: #ded2b5;
+    --color-text: #252523;
+    --color-muted: #4b4a46;
+    --color-accent: #4b4a46;
+    --color-link: #3f3528;
+    --color-button: #302f2e;
+    --color-button-text: #f1e9d6;
+    --color-border: #4b4a46;
+    --color-focus: #252523;
+    --ink: #252523;
+    --parchment: #f1e9d6;
+    --parchment-dark: #ded2b5;
+    --parchment-mid: #e7dcc4;
+    --gold: #4b4a46;
+    --gold-bright: #252523;
+    --gold-pale: #3f3528;
+    --text-body: #252523;
+    --text-muted: #4b4a46;
+    --border: #4b4a46;
+    --border-light: #b7ab90;
+    --moon-silver: #4b4a46;
+    --cal-hover: #e7dcc4;
+    --cal-today: #ded2b5;
+    --cal-blot: #e4d3c4;
+    --cal-blot-main: #dcc4b4;
+  }
+}
+
+[data-theme="light"] {
+  --color-bg: #f1e9d6;
+  --color-surface: #ded2b5;
+  --color-text: #252523;
+  --color-muted: #4b4a46;
+  --color-accent: #4b4a46;
+  --color-link: #3f3528;
+  --color-button: #302f2e;
+  --color-button-text: #f1e9d6;
+  --color-border: #4b4a46;
+  --color-focus: #252523;
+  --ink: #252523;
+  --parchment: #f1e9d6;
+  --parchment-dark: #ded2b5;
+  --parchment-mid: #e7dcc4;
+  --gold: #4b4a46;
+  --gold-bright: #252523;
+  --gold-pale: #3f3528;
+  --text-body: #252523;
+  --text-muted: #4b4a46;
+  --border: #4b4a46;
+  --border-light: #b7ab90;
+  --moon-silver: #4b4a46;
+  --cal-hover: #e7dcc4;
+  --cal-today: #ded2b5;
+  --cal-blot: #e4d3c4;
+  --cal-blot-main: #dcc4b4;
+}
+
+[data-theme="dark"] {
+  --color-bg: #0e1114;
+  --color-surface: #1b1e21;
+  --color-text: #e7dbc9;
+  --color-muted: #c5bdb2;
+  --color-accent: #9c886b;
+  --color-link: #c5bdb2;
+  --color-button: #d8ccb9;
+  --color-button-text: #0e1114;
+  --color-border: #9c886b;
+  --color-focus: #e7dbc9;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--text-body);
+}
+
+body::before,
+.hero-band::before,
+#app-header::before,
+.month-section::before,
+.year-month-card::before,
+.day-view-header::before {
+  content: none !important;
+  display: none !important;
+}
+
+.header-subtitle,
+.month-name sup {
+  font-size: 0.875rem !important;
+}
+
+.header-runes {
+  display: none !important;
+}
+
+.faq-chevron,
+.moon-symbol,
+.week-moon {
+  font-size: 0.875rem !important;
+}
+
+.header-runes,
+.hero-rune,
+.footer-quote,
+.footer-credit,
+.footer-copy {
+  opacity: 1 !important;
+}
+
+.blot-table th,
+.month-table th {
+  background: var(--color-button) !important;
+  color: var(--color-button-text) !important;
+}
+
+.cs-card-tier,
+.cs-card-tier.t2,
+.cs-card-tier.t3,
+.faq-chevron,
+.month-table td.intercalary {
+  color: var(--color-text) !important;
+}
+
+.month-season-tag.winter,
+.month-season-tag.summer,
+.month-season-tag.intercalary,
+.day-view-season.winter,
+.day-view-season.summer {
+  background: var(--color-bg) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}
+
+.cal-cell.empty,
+.week-day-cell.other-month {
+  opacity: 1 !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+#app-header,
+#toolbar,
+#blots-strip,
+#app-footer,
+.hero-band,
+.cta-band,
+.month-header,
+.day-view-header,
+.week-header {
+  background: var(--color-surface) !important;
+  color: var(--color-text);
+}
+
+#app-header,
+.hero-band,
+.cta-band {
+  border-color: var(--color-border) !important;
+}
+
+#toolbar,
+#blots-strip,
+#app-footer {
+  border-color: var(--color-border) !important;
+}
+
+.header-title,
+.month-name,
+.day-view-date-num,
+.day-view-month,
+.week-title,
+.hero-title,
+.cta-title {
+  color: var(--color-text) !important;
+  text-shadow: none !important;
+}
+
+.blot-table th,
+.month-table th {
+  background: var(--color-button) !important;
+  color: var(--color-button-text) !important;
+  font-size: 0.875rem !important;
+  text-shadow: none !important;
+}
+
+.header-subtitle,
+.header-runes,
+.month-greg-range,
+.week-subtitle,
+.day-view-greg,
+.footer-quote,
+.footer-credit,
+.footer-copy,
+.hero-body,
+.cta-body,
+.ctrl-label,
+.strip-label,
+.blot-chip-name,
+.blot-chip-date {
+  color: var(--color-muted) !important;
+  opacity: 1 !important;
+}
+
+.header-nav a,
+.calendar-home-link,
+.calendar-theme-toggle {
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+  font-size: 0.875rem !important;
+}
+
+.header-nav a.active,
+.cta-btn,
+button.tbtn.accent,
+.view-tabs button.active,
+.hem-toggle button.active,
+.print-btn {
+  background: var(--color-button) !important;
+  color: var(--color-button-text) !important;
+  border-color: var(--color-button) !important;
+}
+
+select,
+button.tbtn,
+.view-tabs button,
+.hem-toggle button {
+  background: var(--color-bg) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+  font-size: 0.875rem !important;
+}
+
+#calendar-container,
+#page-body,
+.month-section,
+.year-month-card,
+.day-events-panel,
+.cal-cell,
+.week-day-cell {
+  background: var(--parchment) !important;
+  color: var(--text-body);
+}
+
+.cal-cell:hover:not(.empty),
+.week-day-cell:hover,
+.day-nav button:hover,
+.week-nav button:hover,
+.faq-q:hover {
+  background: var(--cal-hover) !important;
+}
+
+.cal-cell.today,
+.week-day-cell.today {
+  background: var(--cal-today) !important;
+}
+
+.cal-cell.blot-day,
+.week-day-cell.blot-day {
+  background: var(--cal-blot) !important;
+}
+
+.cal-cell.blot-day.blot-main,
+.week-day-cell.blot-main {
+  background: var(--cal-blot-main) !important;
+}
+
+.day-heathen,
+.week-heathen,
+.year-view-title,
+.section-title,
+.prose,
+.prose strong,
+.faq-q,
+.faq-a,
+.feature-card-title,
+.cs-card-title,
+.day-event-name {
+  color: var(--text-body) !important;
+}
+
+.dow-cell,
+.day-greg,
+.week-dow-name,
+.week-dow-greg,
+.feature-card-body,
+.cs-card-body,
+.day-event-sub,
+.day-no-events,
+.loading-text {
+  color: var(--text-muted) !important;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.calendar-home-link,
+.calendar-theme-toggle {
+  font-family: "Cinzel", serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  padding: 0.4rem 0.7rem;
+  background: transparent;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.month-table,
+.blot-table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.footer-credit,
+.footer-copy,
+.footer-quote,
+.ctrl-label,
+.blot-chip-name,
+.blot-chip-date,
+.header-runes,
+.cs-card-tier,
+.dow-cell,
+.event-tag,
+.day-greg {
+  font-size: 0.875rem !important;
+  opacity: 1 !important;
+}
+
+.event-tag.blot,
+.event-tag.full-moon,
+.event-tag.solstice,
+.event-tag.equinox,
+.blot-name,
+.month-table td:first-child {
+  color: var(--color-text) !important;
+}
+
+.cal-cell.winter-day .day-heathen,
+.week-heathen.winter-h,
+.cal-cell.summer-day .day-heathen,
+.week-heathen.summer-h {
+  color: var(--color-text) !important;
+}
+
+.section-title {
+  white-space: normal !important;
+}
+
+@media (max-width: 600px) {
+  .header-inner,
+  .header-tools,
+  .header-nav {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .content-wrap,
+  .hero-band,
+  #app-header {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

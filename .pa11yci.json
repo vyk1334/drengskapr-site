@@ -4,7 +4,6 @@
     "wait": 2000,
     "runners": ["axe"],
     "standard": "WCAG2AA",
-    "ignore": ["color-contrast"],
     "chromeLaunchConfig": {
       "args": ["--no-sandbox", "--disable-setuid-sandbox"]
     }

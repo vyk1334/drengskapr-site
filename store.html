@@ -3,324 +3,151 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Drengskapr Viking Spirit Store — Unique branded Viking apparel, drinkware, and merchandise. Returning soon.">
-  <title>Store — Drengskapr Viking Spirit</title>
+  <meta name="description" content="Books by Sigulfr Silfrakkason from Drengskapr Viking Spirit. The Húskarl's Code is available now on Gumroad and Amazon.">
+  <link rel="canonical" href="https://www.drengskaprvikingspirit.com/store.html">
+  <meta property="og:title" content="Books — Drengskapr Viking Spirit">
+  <meta property="og:description" content="The Húskarl's Code by Sigulfr Silfrakkason is available now.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.drengskaprvikingspirit.com/store.html">
+  <meta property="og:image" content="https://www.drengskaprvikingspirit.com/assets/books/huskarls-code-og.jpg">
+  <title>Books — Drengskapr Viking Spirit</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var stored = localStorage.getItem("dvs-theme");
+        var theme = stored === "light" || stored === "dark"
+          ? stored
+          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        root.setAttribute("data-theme", theme);
+      } catch (err) {}
+    })();
+  </script>
   <link rel="stylesheet" href="assets/style.css">
-  <style>
-    .page-hero {
-      padding: 6rem 0 4rem;
-      text-align: center;
-      position: relative;
-      background: linear-gradient(180deg, var(--ink) 0%, var(--ink-mid) 100%);
-      border-bottom: 1px solid rgba(184,134,11,.2);
-      overflow: hidden;
-    }
-    .page-hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse 60% 70% at 50% 30%, rgba(184,134,11,.07) 0%, transparent 65%);
-      pointer-events: none;
-    }
-    .page-hero-bg {
-      position: absolute; font-family:'Cinzel',serif;
-      font-size: min(45vw,420px); color: rgba(184,134,11,.03);
-      top:50%; left:50%; transform:translate(-50%,-48%);
-      pointer-events:none; line-height:1;
-    }
-    .page-eyebrow {
-      font-family:'Cinzel',serif; font-size:.58rem;
-      letter-spacing:.38em; text-transform:uppercase;
-      color:var(--gold); opacity:.65; margin-bottom:1rem;
-    }
-    .page-title {
-      font-family:'Cinzel Decorative',serif; font-weight:900;
-      font-size:clamp(2rem,6vw,4rem); color:var(--cream);
-      letter-spacing:.06em; text-transform:uppercase;
-      text-shadow:0 0 50px rgba(184,134,11,.15);
-      margin-bottom:.5rem;
-    }
-    .page-sub {
-      font-family:'Crimson Pro',serif; font-style:italic;
-      font-size:1.1rem; color:var(--stone-light); margin-top:.4rem;
-    }
-
-    /* ── RETURNING SOON ── */
-    .returning-section {
-      padding: 6rem 0 7rem;
-      background: var(--black);
-      text-align: center;
-    }
-    .returning-inner {
-      max-width: 680px; margin: 0 auto; padding: 0 2rem;
-    }
-    .returning-icon {
-      font-size: 4rem; margin-bottom: 1.5rem;
-      display: block;
-      animation: float 4s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)}
-    }
-    .returning-title {
-      font-family:'Cinzel Decorative',serif; font-weight:700;
-      font-size:clamp(1.8rem,4vw,3rem);
-      color:var(--gold-bright); margin-bottom:1rem;
-      text-shadow:0 0 40px rgba(184,134,11,.3);
-    }
-    .returning-body {
-      font-family:'Crimson Pro',serif;
-      font-size:1.15rem; color:var(--stone-light);
-      line-height:1.85; margin-bottom:2.5rem;
-    }
-    .returning-body p + p { margin-top:.8rem; }
-
-    /* Countdown-style boxes */
-    .returning-badges {
-      display:flex; gap:1rem; justify-content:center;
-      flex-wrap:wrap; margin-bottom:2.5rem;
-    }
-    .ret-badge {
-      border:1px solid rgba(184,134,11,.3);
-      padding:.6rem 1.2rem;
-      font-family:'Cinzel',serif; font-size:.62rem;
-      letter-spacing:.18em; text-transform:uppercase;
-      color:var(--stone-light);
-      background:rgba(30,22,10,.6);
-      display:flex; align-items:center; gap:.5rem;
-    }
-    .ret-badge span { color:var(--gold); }
-
-    /* Notify form */
-    .notify-form {
-      display:flex; gap:.75rem; flex-wrap:wrap; justify-content:center;
-      margin-bottom:1.5rem;
-    }
-    .notify-input {
-      flex:1; min-width:220px; max-width:340px;
-      background:rgba(30,22,10,.8);
-      border:1px solid rgba(184,134,11,.35);
-      color:var(--cream);
-      font-family:'Crimson Pro',serif; font-size:1rem;
-      padding:.72rem 1.1rem;
-      outline:none;
-      transition:border-color .2s;
-    }
-    .notify-input::placeholder { color:var(--stone); }
-    .notify-input:focus { border-color:var(--gold); }
-    .notify-success {
-      font-family:'Crimson Pro',serif; font-style:italic;
-      font-size:.95rem; color:var(--gold); margin-top:.5rem;
-      display:none;
-    }
-
-    .returning-note {
-      font-family:'Crimson Pro',serif; font-size:.88rem;
-      color:var(--stone); font-style:italic;
-    }
-
-    /* ── PREVIEW SECTION ── */
-    .preview-section {
-      padding:6rem 0;
-      background: linear-gradient(180deg, var(--ink-mid) 0%, var(--ink) 100%);
-    }
-    .preview-header {text-align:center; margin-bottom:3rem;}
-    .preview-title {
-      font-family:'Cinzel Decorative',serif; font-weight:700;
-      font-size:clamp(1.4rem,3vw,2rem); color:var(--cream); margin:.6rem 0;
-    }
-    .preview-sub {
-      font-family:'Crimson Pro',serif; font-size:1rem;
-      color:var(--stone-light); margin-top:.5rem;
-    }
-    .preview-grid {
-      display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-      gap:1.2rem;
-    }
-    .preview-card {
-      background:rgba(20,15,8,.7);
-      border:1px solid rgba(184,134,11,.18);
-      overflow:hidden;
-      position:relative;
-    }
-    .preview-card-img {
-      height:180px;
-      background:rgba(30,22,10,.9);
-      display:flex; align-items:center; justify-content:center;
-      position:relative; overflow:hidden;
-      border-bottom:1px solid rgba(184,134,11,.12);
-    }
-    .preview-card-bg-rune {
-      position:absolute; font-family:'Cinzel',serif;
-      font-size:6rem; color:rgba(184,134,11,.08); line-height:1;
-    }
-    .preview-card-icon { font-size:2.5rem; position:relative; z-index:1; }
-    .preview-card-soon {
-      position:absolute; top:.6rem; right:.6rem;
-      background:rgba(184,134,11,.15); border:1px solid rgba(184,134,11,.4);
-      font-family:'Cinzel',serif; font-size:.48rem;
-      letter-spacing:.18em; text-transform:uppercase;
-      color:var(--gold); padding:.2rem .55rem;
-    }
-    .preview-card-body { padding:1.1rem 1.2rem; }
-    .preview-card-cat {
-      font-family:'Cinzel',serif; font-size:.5rem;
-      letter-spacing:.22em; text-transform:uppercase;
-      color:var(--gold); opacity:.6; margin-bottom:.3rem;
-    }
-    .preview-card-title {
-      font-family:'Cinzel',serif; font-weight:600;
-      font-size:.78rem; letter-spacing:.08em;
-      text-transform:uppercase; color:var(--cream);
-    }
-    .preview-card-desc {
-      font-family:'Crimson Pro',serif; font-size:.88rem;
-      color:var(--stone-light); margin-top:.4rem; line-height:1.55;
-    }
-
-    @media(max-width:600px){
-      .returning-section,.preview-section{padding:4rem 0}
-    }
-  </style>
 </head>
 <body>
-
-<!-- NAV -->
+<a class="skip-link" href="#main">Skip to content</a>
 <nav id="site-nav">
   <a href="index.html" class="nav-logo">
     <span class="nav-logo-rune">ᛟ</span>
-    <div class="nav-logo-text">
+    <span class="nav-logo-text">
       <span class="nav-logo-title">Drengskapr</span>
       <span class="nav-logo-sub">Viking Spirit</span>
-    </div>
+    </span>
   </a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
-    <li><a href="store.html" class="active">Store</a></li>
+    <li><a href="store.html" class="active">Books</a></li>
     <li><a href="calendar.html">Calendar</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
-  <div class="nav-social">
-    <a href="https://www.tiktok.com/@drengskapr.viking" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.79 1.54V6.79a4.85 4.85 0 01-1.02-.1z"/></svg></a>
-    <a href="https://www.facebook.com/DrengskaprVikingSpirit" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-    <a href="https://www.youtube.com/channel/UCa0Oi4ZPYbxsdQSifrRPFBw" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-    <a href="https://x.com/SigulfrSilfr" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"/></svg></a>
+  <div class="nav-tools">
+    <div class="nav-social">
+      <a href="https://www.tiktok.com/@drengskapr.viking" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.79 1.54V6.79a4.85 4.85 0 01-1.02-.1z"/></svg></a>
+      <a href="https://www.facebook.com/DrengskaprVikingSpirit" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      <a href="https://www.youtube.com/channel/UCa0Oi4ZPYbxsdQSifrRPFBw" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      <a href="https://x.com/SigulfrSilfr" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"/></svg></a>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 15a4 4 0 100-8 4 4 0 000 8zm8-5a1 1 0 110 2h-1a1 1 0 110-2h1zM6 12a1 1 0 01-1 1H4a1 1 0 110-2h1a1 1 0 011 1zm11.66-6.66a1 1 0 010 1.41l-.71.71a1 1 0 11-1.41-1.41l.71-.71a1 1 0 011.41 0zM8.46 16.95a1 1 0 010 1.41l-.71.71a1 1 0 11-1.41-1.41l.71-.71a1 1 0 011.41 0zm9.19 1.42a1 1 0 01-1.41 0l-.71-.71a1 1 0 011.41-1.41l.71.71a1 1 0 010 1.41zM8.46 7.05a1 1 0 01-1.41 0l-.71-.71A1 1 0 117.75 4.93l.71.71a1 1 0 010 1.41zM12 19a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1z"/></svg>
+      <span class="theme-toggle-label">Light</span>
+    </button>
+    <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
-  <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="nav-mobile" id="nav-mobile">
   <a href="index.html">Home</a>
-  <a href="store.html" class="active">Store</a>
+  <a href="store.html" class="active">Books</a>
   <a href="calendar.html">Calendar</a>
   <a href="about.html">About</a>
   <a href="contact.html">Contact</a>
 </div>
 
-<main class="page-content">
-
-  <!-- PAGE HERO -->
+<main class="page-content" id="main">
   <section class="page-hero">
-    <div class="page-hero-bg">ᚢ</div>
+    <div class="page-hero-bg" aria-hidden="true">ᚢ</div>
     <div class="container" style="position:relative;z-index:2">
-      <p class="page-eyebrow">ᚢ · The Drengskapr Store · ᚢ</p>
-      <h1 class="page-title">The Store</h1>
-      <p class="page-sub">Show Your Viking Spirit</p>
+      <p class="page-eyebrow">Books by Sigulfr Silfrakkason</p>
+      <h1 class="page-title">The Books</h1>
+      <p class="page-sub">Find the available title and the later releases in one place.</p>
     </div>
   </section>
 
-  <!-- RETURNING SOON -->
-  <section class="returning-section">
-    <div class="returning-inner">
-      <span class="returning-icon">⚔️</span>
-      <h2 class="returning-title reveal">Returning Soon</h2>
-      <div class="returning-body reveal reveal-delay-1">
-        <p>The Drengskapr Store is currently being relaunched with a fresh lineup of apparel, drinkware, stickers, and more — all designed for those who live by the old values.</p>
-        <p>Leave your email below and we will notify you the moment the store reopens. No spam. No Loki tricks. Just a single battle-call when the doors open.</p>
-      </div>
-
-      <div class="returning-badges reveal reveal-delay-2">
-        <div class="ret-badge"><span>🛡️</span> Apparel</div>
-        <div class="ret-badge"><span>🍺</span> Drinkware</div>
-        <div class="ret-badge"><span>⚔️</span> Accessories</div>
-        <div class="ret-badge"><span>🌀</span> Stickers</div>
-      </div>
-
-      <div class="reveal reveal-delay-3">
-        <form class="notify-form" id="notify-form">
-          <input type="email" class="notify-input" placeholder="Your email address" required id="notify-email" aria-label="Your email address">
-          <button type="submit" class="btn btn-solid">Notify Me</button>
-        </form>
-        <p class="notify-success" id="notify-success">✦ You're on the list. We'll send word when the store opens — stay Drengr!</p>
-        <p class="returning-note">In the meantime, find us on social media — new content arrives regularly.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMING PRODUCTS PREVIEW -->
-  <section class="preview-section">
+  <section class="store-section">
     <div class="container">
-      <div class="preview-header reveal">
-        <p class="section-label">Preview</p>
-        <h2 class="preview-title">What's Coming to the Store</h2>
-        <p class="preview-sub">A taste of what we're preparing. All items designed with the values of Drengskapr in mind.</p>
+      <div class="store-lead">
+        <p>The Húskarl's Code is available now. Book Two, Book Three, and The Trilogy Bundle are listed here with their planned months and will receive purchase links when those editions are ready.</p>
       </div>
-      <div class="preview-grid">
-        <div class="preview-card reveal reveal-delay-1">
-          <div class="preview-card-img">
-            <span class="preview-card-bg-rune">ᚹ</span>
-            <span class="preview-card-icon">👕</span>
-            <span class="preview-card-soon">Coming Soon</span>
+
+      <div class="book-list" id="book-list">
+        <article class="book-card" id="huskarls-code">
+          <img class="book-card-cover" src="assets/books/huskarls-code-cover.jpg" alt="Cover of The Húskarl's Code by Sigulfr Silfrakkason" width="720" height="1280">
+          <div class="book-card-body">
+            <p class="book-status">Available now</p>
+            <h2 class="book-card-title">The Húskarl's Code</h2>
+            <p class="book-card-author">by Sigulfr Silfrakkason</p>
+            <p class="book-card-summary">A concise leadership field guide that distills eight practical principles from primary Norse sources, with chapter, stanza, and translation citations so you can verify every passage yourself.</p>
+            <div class="book-card-actions">
+              <a class="btn btn-solid" href="https://sigulfr.gumroad.com/l/huskarls-code" target="_blank" rel="noopener">Buy on Gumroad</a>
+              <a class="btn" href="https://www.amazon.com/dp/B0HX6N7SY2/" target="_blank" rel="noopener">Buy on Amazon</a>
+            </div>
           </div>
-          <div class="preview-card-body">
-            <p class="preview-card-cat">Apparel</p>
-            <h3 class="preview-card-title">Drengskapr Tees & Hoodies</h3>
-            <p class="preview-card-desc">Premium branded clothing featuring Norse runes, the Drengskapr name, and original designs inspired by the Viking Age.</p>
+        </article>
+        <article class="book-card is-soon" id="book-two">
+          <div class="book-card-placeholder" aria-hidden="true">Book Two</div>
+          <div class="book-card-body">
+            <p class="book-status">Coming January 2027</p>
+            <h2 class="book-card-title">Book Two</h2>
+            <p class="book-card-author">by Sigulfr Silfrakkason</p>
           </div>
-        </div>
-        <div class="preview-card reveal reveal-delay-2">
-          <div class="preview-card-img">
-            <span class="preview-card-bg-rune">ᛖ</span>
-            <span class="preview-card-icon">🍺</span>
-            <span class="preview-card-soon">Coming Soon</span>
+        </article>
+        <article class="book-card is-soon" id="book-three">
+          <div class="book-card-placeholder" aria-hidden="true">Book Three</div>
+          <div class="book-card-body">
+            <p class="book-status">Coming February 2027</p>
+            <h2 class="book-card-title">Book Three</h2>
+            <p class="book-card-author">by Sigulfr Silfrakkason</p>
           </div>
-          <div class="preview-card-body">
-            <p class="preview-card-cat">Drinkware</p>
-            <h3 class="preview-card-title">Horns, Mugs & Steins</h3>
-            <p class="preview-card-desc">Because mead and ale deserve vessels worthy of the occasion. Branded drinkware for the hall and the hearth.</p>
+        </article>
+        <article class="book-card is-soon" id="trilogy-bundle">
+          <div class="book-card-placeholder" aria-hidden="true">The Trilogy Bundle</div>
+          <div class="book-card-body">
+            <p class="book-status">Coming March 2027</p>
+            <h2 class="book-card-title">The Trilogy Bundle</h2>
+            <p class="book-card-author">by Sigulfr Silfrakkason</p>
           </div>
-        </div>
-        <div class="preview-card reveal reveal-delay-3">
-          <div class="preview-card-img">
-            <span class="preview-card-bg-rune">ᛜ</span>
-            <span class="preview-card-icon">🌀</span>
-            <span class="preview-card-soon">Coming Soon</span>
-          </div>
-          <div class="preview-card-body">
-            <p class="preview-card-cat">Stickers & Patches</p>
-            <h3 class="preview-card-title">Runic Designs</h3>
-            <p class="preview-card-desc">Bold rune-work stickers and woven patches. Put the mark of Drengskapr on your gear, your vehicle, your shield.</p>
-          </div>
-        </div>
-        <div class="preview-card reveal reveal-delay-1">
-          <div class="preview-card-img">
-            <span class="preview-card-bg-rune">ᚠ</span>
-            <span class="preview-card-icon">🗡️</span>
-            <span class="preview-card-soon">Coming Soon</span>
-          </div>
-          <div class="preview-card-body">
-            <p class="preview-card-cat">Accessories</p>
-            <h3 class="preview-card-title">Hats, Bags & More</h3>
-            <p class="preview-card-desc">Carry the spirit of Drengskapr with you. Headwear, tote bags, and accessories for those who wear their values.</p>
-          </div>
+        </article>
+      </div>
+
+      <div class="store-links">
+        <a class="btn" href="https://sigulfr.gumroad.com" target="_blank" rel="noopener">Open the Gumroad store</a>
+      </div>
+
+      <div id="tiktok-shop-slot" hidden>
+        <p class="store-lead">TikTok Shop is available for these books.</p>
+        <div class="store-links">
+          <a class="btn" href="#" target="_blank" rel="noopener">Open TikTok Shop</a>
         </div>
       </div>
     </div>
   </section>
 
+  <section class="merch-section">
+    <div class="container">
+      <div class="merch-panel">
+        <p class="section-label">Merchandise</p>
+        <h2 class="store-section-title">Merch coming soon</h2>
+        <p class="store-lead">Branded merchandise is not available yet. This section is reserved for the future Printify store embed.</p>
+        <!-- Printify merch store embed goes in #printify-merch-embed when the store is ready. -->
+        <div id="printify-merch-embed"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<!-- FOOTER -->
 <footer id="site-footer">
   <div class="footer-inner">
     <div>
@@ -328,17 +155,17 @@
       <p class="footer-brand-tagline">Stay Drengr. Live with Honor.</p>
       <p class="footer-brand-body">Celebrating the enduring legacy of the Vikings — their values, their history, and the cultural heritage that continues to inspire.</p>
       <div class="footer-social">
-        <a href="https://www.tiktok.com/@drengskapr.viking" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.79 1.54V6.79a4.85 4.85 0 01-1.02-.1z"/></svg></a>
-        <a href="https://www.facebook.com/DrengskaprVikingSpirit" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-        <a href="https://www.youtube.com/channel/UCa0Oi4ZPYbxsdQSifrRPFBw" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-        <a href="https://x.com/SigulfrSilfr" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"/></svg></a>
+        <a href="https://www.tiktok.com/@drengskapr.viking" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.79 1.54V6.79a4.85 4.85 0 01-1.02-.1z"/></svg></a>
+        <a href="https://www.facebook.com/DrengskaprVikingSpirit" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="https://www.youtube.com/channel/UCa0Oi4ZPYbxsdQSifrRPFBw" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="https://x.com/SigulfrSilfr" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"/></svg></a>
       </div>
     </div>
     <div>
       <p class="footer-col-title">Navigate</p>
       <ul class="footer-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="store.html">Store</a></li>
+        <li><a href="store.html">Books</a></li>
         <li><a href="calendar.html">Heathen Calendar</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact Us</a></li>
@@ -351,25 +178,25 @@
         <li><a href="https://www.facebook.com/DrengskaprVikingSpirit" target="_blank" rel="noopener">Facebook</a></li>
         <li><a href="https://www.youtube.com/channel/UCa0Oi4ZPYbxsdQSifrRPFBw" target="_blank" rel="noopener">YouTube</a></li>
         <li><a href="https://x.com/SigulfrSilfr" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://sigulfr.gumroad.com" target="_blank" rel="noopener">Gumroad store</a></li>
       </ul>
+    </div>
+  </div>
+  <div class="footer-book">
+    <p>The Húskarl's Code by Sigulfr Silfrakkason is available now.</p>
+    <div class="footer-book-actions">
+      <a class="btn btn-solid" href="https://sigulfr.gumroad.com/l/huskarls-code" target="_blank" rel="noopener">Buy on Gumroad</a>
+      <a class="btn" href="https://www.amazon.com/dp/B0HX6N7SY2/" target="_blank" rel="noopener">Buy on Amazon</a>
     </div>
   </div>
   <div class="footer-bottom">
     <p class="footer-copy">&copy; <span id="footer-year"></span> Drengskapr Viking Spirit, LLC · All Rights Reserved</p>
-    <p class="footer-copy">Designed with Honor ✦</p>
+    <p class="footer-copy">Designed with Honor</p>
   </div>
 </footer>
 
+<script src="assets/books.js"></script>
+<script src="assets/store.js"></script>
 <script src="assets/main.js"></script>
-<script>
-document.getElementById('notify-form').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const email = document.getElementById('notify-email').value;
-  if (email) {
-    document.getElementById('notify-form').style.display = 'none';
-    document.getElementById('notify-success').style.display = 'block';
-  }
-});
-</script>
 </body>
 </html>

@@ -4,6 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Heathen Lunisolar Calendar</title>
+<meta name="description" content="Heathen Lunisolar Calendar by Sigulfr Silfrakkason. Track the year by moon and sun.">
+<link rel="canonical" href="https://www.drengskaprvikingspirit.com/heathen-calendar-v1.html">
+<meta property="og:title" content="Heathen Lunisolar Calendar">
+<meta property="og:description" content="A free Heathen lunisolar calendar from Drengskapr Viking Spirit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.drengskaprvikingspirit.com/heathen-calendar-v1.html">
+<meta property="og:image" content="https://www.drengskaprvikingspirit.com/assets/books/huskarls-code-og.jpg">
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  try {
+    var stored = localStorage.getItem("dvs-theme");
+    var theme = stored === "light" || stored === "dark"
+      ? stored
+      : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    root.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +81,7 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
 .blot-chip:hover .blot-chip-name{color:var(--gold-pale)}
 .blot-chip-name{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.14em;color:var(--gold-bright);text-transform:uppercase;transition:color .15s}
 .blot-chip-date{font-family:'Crimson Pro',serif;font-size:.72rem;color:var(--moon-silver)}
-.strip-label{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.15em;color:var(--gold);opacity:.5;text-transform:uppercase;margin-right:.5rem;flex-shrink:0}
+.strip-label{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.15em;color:var(--color-muted);text-transform:uppercase;margin-right:.5rem;flex-shrink:0}
 
 /* ── MAIN CONTENT ── */
 #calendar-container{background:var(--parchment);min-height:calc(100vh - 200px);padding:1.2rem 1.2rem 2rem}
@@ -411,6 +433,7 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
   }
 }
 </style>
+<link rel="stylesheet" href="assets/calendar-theme.css">
 </head>
 <body>
 
@@ -418,13 +441,16 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
 <header id="app-header">
   <div class="header-runes">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ</div>
   <div class="header-inner">
-    <div style="width:140px"></div>
+    <div class="header-tools">
+      <a class="calendar-home-link" href="index.html">Home</a>
+    </div>
     <div class="header-center">
       <div class="header-title">Heathen Lunisolar Calendar</div>
       <div class="header-subtitle">The Old Ways, Reckoned by Sun and Moon</div>
     </div>
-    <div style="width:140px;display:flex;justify-content:flex-end;align-items:center">
-      <a href="heathen-calendar-about.html" style="font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.15em;color:var(--gold);text-decoration:none;text-transform:uppercase;border:1px solid var(--gold);padding:.28rem .7rem;transition:all .2s;white-space:nowrap" onmouseover="this.style.background='rgba(184,134,11,.15)'" onmouseout="this.style.background='transparent'">About & FAQ</a>
+    <div class="header-tools">
+      <a class="calendar-home-link" href="heathen-calendar-about.html">About &amp; FAQ</a>
+      <button class="calendar-theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">Theme</button>
     </div>
   </div>
 </header>
@@ -432,9 +458,9 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
 <!-- ═══════════ TOOLBAR ═══════════ -->
 <div id="toolbar">
   <div class="toolbar-left">
-    <button class="tbtn" id="prev-btn" type="button" aria-label="Previous">◂</button>
+    <button class="tbtn" id="prev-btn" type="button" aria-label="Previous">Prev</button>
     <button class="tbtn accent" id="today-btn" type="button">Today</button>
-    <button class="tbtn" id="next-btn" type="button" aria-label="Next">▸</button>
+    <button class="tbtn" id="next-btn" type="button" aria-label="Next">Next</button>
     <div id="year-ctrl" style="display:flex;align-items:center;gap:.4rem">
       <label class="ctrl-label" for="year-select">Year</label>
       <select id="year-select" aria-label="Year"></select>
@@ -470,11 +496,11 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
 <!-- ═══════════ FOOTER ═══════════ -->
 <footer id="app-footer">
   <div class="footer-quote">"The sun, the sister of the moon, from the south her right hand cast over heaven's rim; no knowledge she had where her home should be, the moon knew not what might was his, the stars knew not where their stations were."</div>
-  <div class="footer-credit">— Völuspá, Stanza 5 · Calendar system by S. Holt</div>
-  <div style="margin-top:.75rem;font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.15em;color:var(--gold);opacity:.5;text-transform:uppercase">
-    More features coming soon — <a href="about.html" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px">learn what's planned</a>
+  <div class="footer-credit">— Völuspá, Stanza 5 · Calendar system by Sigulfr Silfrakkason</div>
+  <div style="margin-top:.75rem;font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.15em;color:var(--color-muted);text-transform:uppercase">
+    More features coming soon — <a href="heathen-calendar-about.html" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px">learn what's planned</a>
   </div>
-  <div style="margin-top:.5rem;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.12em;color:var(--moon-silver);opacity:.35;text-transform:uppercase">
+  <div style="margin-top:.5rem;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.12em;color:var(--color-muted);text-transform:uppercase">
     &copy; <span id="copy-year"></span> Drengskapr Viking Spirit, LLC · All Rights Reserved
   </div>
 </footer>
@@ -735,7 +761,7 @@ function renderMonthView(data,focusJD){
     cell.className=cc;
     cell.dataset.jd=cellJD;
     let html=`<span class="day-heathen">${d}</span><span class="day-greg">${gregD.month}/${gregD.day}/${gregD.year}</span>`;
-    if(hasFM)html+=`<span class="moon-symbol">○</span>`;
+    if(hasFM)html+=`<span class="moon-symbol">FM</span>`;
     if(evts.length){html+=`<div class="cell-events">`;for(const ev of evts){html+=`<div class="event-tag ${ev.type==='full-moon'?'full-moon':ev.type}">${ev.name}</div>`}html+=`</div>`}
     cell.innerHTML=html;
     cell.addEventListener('click',()=>{state.focusJD=cellJD;setView('day')});
@@ -872,7 +898,7 @@ function renderWeekView(data,focusJD){
     cell.className=cc;
     let html=`<div class="week-heathen ${season}-h${hasBlot?' blot-h':''}">${hDay}</div>`;
     if(cellMonth)html+=`<div class="week-month-label">${cellMonth.name}</div>`;
-    if(hasFM)html+=`<div class="week-moon">○</div>`;
+    if(hasFM)html+=`<div class="week-moon">FM</div>`;
     html+=`<div class="week-cell-events">`;
     for(const ev of evts){html+=`<div class="event-tag ${ev.type==='full-moon'?'full-moon':ev.type}">${ev.name}</div>`}
     html+=`</div>`;
@@ -940,7 +966,7 @@ function renderYearView(data){
       else if(hasBlot) cc+=' blot-day';
       if(isToday) cc+=' today';
       let cellContent=`<span class="day-heathen">${d}</span><span class="day-greg">${gregD.month}/${gregD.day}/${gregD.year}</span>`;
-      if(hasFM) cellContent+=`<span class="moon-symbol">○</span>`;
+      if(hasFM) cellContent+=`<span class="moon-symbol">FM</span>`;
       if(evts.length){
         cellContent+=`<div class="cell-events">`;
         for(const ev of evts) cellContent+=`<div class="event-tag ${ev.type==='full-moon'?'full-moon':ev.type}">${ev.name}</div>`;
@@ -1142,5 +1168,6 @@ function init(){
 
 document.addEventListener('DOMContentLoaded',init);
 </script>
+<script src="assets/main.js"></script>
 </body>
 </html>

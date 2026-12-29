@@ -23,7 +23,7 @@ Each pull request into `main` runs the **Site checks** workflow:
 - **HTML validation** looks for markup errors on every page.
 - **Internal link check** fails the run if a page points to a missing local file.
 - **External link check** tries social and font links, retries if a site is slow, and reports problems as warnings so a flaky social site does not fail the build.
-- **Accessibility check** scans the main pages with axe. Existing color contrast issues are listed in [docs/a11y-baseline.md](docs/a11y-baseline.md) and are deferred to the later design refresh. New accessibility problems of other kinds fail the run.
+- **Accessibility check** scans the main pages with axe, including color contrast. Remaining notes are listed in [docs/a11y-baseline.md](docs/a11y-baseline.md). Accessibility problems fail the run.
 - **Screenshots** captures desktop and mobile images of each page.
 
 The public pages are plain HTML, CSS, and JavaScript. Cloudflare preview builds copy those public files into `dist/` before upload. Repository notes, workflow files, and check config stay out of that folder.

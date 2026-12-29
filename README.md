@@ -7,7 +7,7 @@ Static HTML/CSS/JS site for [Drengskapr Viking Spirit](https://www.drengskaprvik
 ```
 /
 ├── index.html              # Homepage
-├── store.html              # Store (returning soon)
+├── store.html              # Books by Sigulfr Silfrakkason
 ├── calendar.html           # Heathen Calendar landing page
 ├── about.html              # About / The Code of the Drengr
 ├── contact.html            # Contact Us
@@ -15,8 +15,12 @@ Static HTML/CSS/JS site for [Drengskapr Viking Spirit](https://www.drengskaprvik
 ├── heathen-calendar-about.html  # Calendar About and FAQ
 ├── CNAME                   # Custom domain for GitHub Pages
 ├── assets/
-│   ├── style.css           # Shared styles
-│   └── main.js             # Shared JS (nav, scroll reveal)
+│   ├── style.css           # Shared styles and theme tokens
+│   ├── main.js             # Shared JS (theme, nav, scroll reveal)
+│   ├── books.js            # Book and store listings
+│   ├── store.js            # Renders the books page from books.js
+│   ├── calendar-theme.css  # Calendar page colors only
+│   └── books/              # Book cover images
 ├── CONTRIBUTING.md         # Branch and pull request workflow
 ├── wrangler.jsonc          # Cloudflare preview Worker config
 ├── scripts/                # Copies public files for Pages and Cloudflare
@@ -44,18 +48,24 @@ DNS still points at GitHub Pages:
    - `185.199.110.153`
    - `185.199.111.153`
 
-## Contact Form
-The contact form currently shows a success message client-side only. To make it actually send messages, replace the submit handler in `contact.html` with one of:
-- **Formspree**: Add `action="https://formspree.io/f/YOUR_ID"` to the form tag
-- **Netlify Forms**: Add `data-netlify="true"` to the form tag (auto-works on Netlify)
-- **EmailJS**: Use the EmailJS SDK to send directly from the browser
+## Adding a book or bundle
+
+Edit `assets/books.js` only. Add an entry to the `books` list with a title, author, status, and any purchase links that already exist. Leave unused links out. Do not invent titles, descriptions, reviews, or prices. Coming-soon entries should use the generic labels already used for later books until an official title is ready.
+
+The books page reads that file and renders a card for each entry. Buttons appear only for links that exist. A static HTML fallback for The Húskarl's Code stays in `store.html` for visitors without JavaScript.
+
+`tiktokShop` stays empty until a real TikTok Shop URL exists. The Printify merch embed belongs in `#printify-merch-embed` on `store.html`.
+
+## Contact
+This site does not publish an email address and does not use a message form. Visitors are directed to the existing social channels.
 
 ## Notes
 - The public site is plain HTML, CSS, and JS. Local viewing needs no compile step.
 - Cloudflare preview builds run `npm run build`, which copies the public files into `dist/`.
 - All social links are live and correct
 - Copyright year auto-updates via JS
-- `heathen-calendar-v1.html` is the standalone calendar app (self-contained)
+- `heathen-calendar-v1.html` is the standalone calendar app
+- Theme choice follows the visitor system setting until they use the header toggle. The choice is stored in `localStorage`.
 
 ## Copyright
 © Drengskapr Viking Spirit, LLC. All Rights Reserved.
