@@ -514,7 +514,10 @@ function fullMoonJD(k){const kf=k+0.5;const T=kf/1236.85;const T2=T*T;let JDE=24
 function getSolarEvent(year,eventType){const Y=(year-2000)/1000;const Y2=Y*Y;const Y3=Y2*Y;const Y4=Y3*Y;const bases=[2451623.80984+365242.37404*Y+0.05169*Y2-0.00411*Y3-0.00057*Y4,2451716.56767+365241.62603*Y+0.00325*Y2+0.00888*Y3-0.00030*Y4,2451810.21715+365242.01767*Y-0.11575*Y2+0.00337*Y3+0.00078*Y4,2451900.05952+365242.74049*Y-0.06223*Y2-0.00823*Y3+0.00032*Y4];let JDE0=bases[eventType];const T=(JDE0-2451545.0)/36525;const W=deg2rad(35999.373*T-2.47);const delta=1+0.0334*Math.cos(W)+0.0007*Math.cos(2*W);const S=485*Math.cos(deg2rad(324.96+1934.136*T))+203*Math.cos(deg2rad(337.23+32964.467*T))+199*Math.cos(deg2rad(342.08+20.186*T))+182*Math.cos(deg2rad(27.85+445267.112*T))+156*Math.cos(deg2rad(73.14+45036.886*T))+136*Math.cos(deg2rad(171.52+22518.443*T))+77*Math.cos(deg2rad(222.54+65928.934*T))+74*Math.cos(deg2rad(296.72+3034.906*T))+70*Math.cos(deg2rad(243.58+9037.513*T))+58*Math.cos(deg2rad(119.81+33718.147*T))+52*Math.cos(deg2rad(297.17+150.678*T))+50*Math.cos(deg2rad(21.02+2281.226*T));return JDE0+(0.00001*S)/delta}
 function getNextNewMoonAfter(afterJD){const refJD=2451550.09766;let k=Math.floor((afterJD-refJD)/29.530588861);for(let i=0;i<5;i++){const jd=newMoonJD(k+i);if(jd>afterJD)return jd}return afterJD+29.5}
 function getFullMoonAfter(afterJD){const refJD=2451550.09766;let k=Math.floor((afterJD-refJD)/29.530588861);for(let i=0;i<5;i++){const jd=fullMoonJD(k+i);if(jd>afterJD)return jd}return afterJD+14.75}
-function todayJD(){const n=new Date();return julianDay(n.getFullYear(),n.getMonth()+1,n.getDate())+0.5}
+// Julian days turn over at noon. Use midnight for calendar dates only.
+function civilMidnight(jd){return Math.floor(jd+0.5)-0.5}
+function monthStart(newMoon){return civilMidnight(newMoon)+2}
+function todayJD(){const n=new Date();return julianDay(n.getFullYear(),n.getMonth()+1,n.getDate())}
 
 /* ════════════════════════════════════════════
    MONTH NAME DATA
@@ -549,20 +552,22 @@ function computeHeathenYear(gregYear,hemisphere){
   const triggerType=isNH?2:0;
   const equinoxJD=getSolarEvent(gregYear,triggerType);
   const firstNewMoon=getNextNewMoonAfter(equinoxJD);
-  const yearStartJD=firstNewMoon+2;
+  const yearStartJD=monthStart(firstNewMoon);
   const months=[];
   let curNM=firstNewMoon;
   for(let i=0;i<14;i++){
-    const startJD=curNM+2;
+    const startJD=monthStart(curNM);
     const nextNM=getNextNewMoonAfter(curNM+20);
     const fm=getFullMoonAfter(curNM);
-    months.push({newMoonJD:curNM,startJD,endJD:nextNM+1,fullMoonJD:fm,length:Math.round(nextNM-curNM)});
+    // The next month starts at the exclusive end of this one.
+    const endJD=monthStart(nextNM);
+    months.push({newMoonJD:curNM,startJD,endJD,fullMoonJD:fm,length:endJD-startJD});
     curNM=nextNM;
     if(startJD>yearStartJD+400)break;
   }
   const nextEqJD=getSolarEvent(gregYear+1,triggerType);
   const nextFirstNM=getNextNewMoonAfter(nextEqJD);
-  const nextYearStartJD=nextFirstNM+2;
+  const nextYearStartJD=monthStart(nextFirstNM);
   const yearMonths=months.filter(m=>m.startJD<nextYearStartJD);
   const is13Month=yearMonths.length>=13;
   const SE={};
@@ -576,11 +581,12 @@ function computeHeathenYear(gregYear,hemisphere){
     if(SE.summer<yearStartJD)SE.summer=getSolarEvent(gregYear+1,3);
   }
   function getBlotFM(solarEventJD){
-    // Find the lunar month that CONTAINS the solar event (startJD <= event < endJD)
+    // Preserve V1 blót timing independently of the display grid.
     // The blot falls on the full moon of the FOLLOWING month.
     let idx=-1;
     for(let i=0;i<yearMonths.length;i++){
-      if(solarEventJD>=yearMonths[i].startJD&&solarEventJD<yearMonths[i].endJD){idx=i;break}
+      const nextMoon=yearMonths[i+1]?.newMoonJD ?? nextFirstNM;
+      if(solarEventJD>=yearMonths[i].newMoonJD+2 && solarEventJD<nextMoon+1){idx=i;break}
     }
     if(idx>=0&&idx+1<yearMonths.length)return yearMonths[idx+1].fullMoonJD;
     // Edge case: solar event near year boundary — skip to next new moon then get its full moon
@@ -645,7 +651,7 @@ const DOW_FULL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Sat
 const DOW_SHORT=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function fmtGreg(jd){const d=jdToDate(jd);return`${GREG_MONTHS[d.month-1]} ${d.day}, ${d.year}`}
 function fmtShort(jd){const d=jdToDate(jd);return`${d.month}/${d.day}/${d.year}`}
-function jdDow(jd){return Math.round(jd+1.5)%7}
+function jdDow(jd){return Math.floor(jd+1.5)%7}
 
 /* ════════════════════════════════════════════
    APP STATE
@@ -676,7 +682,7 @@ function renderMonthView(data,focusJD){
   const todayJDV=todayJD();
   let month=findMonthForJD(focusJD,data);
   if(!month)month=data.yearMonths[0];
-  const monthLength=Math.round(month.endJD-month.startJD);
+  const monthLength=month.length;
   const startDOW=jdDow(month.startJD);
   const seasonTag=month.intercalary?'intercalary':month.season;
   const seasonLabel=month.intercalary?'Intercalary':(month.season==='winter'?'Winter Half':'Summer Half');
@@ -745,7 +751,7 @@ function renderMonthView(data,focusJD){
     renderView();
   });
   wrap.querySelector('#month-next-btn').addEventListener('click',()=>{
-    const nextJD=nextMonth?nextMonth.startJD+5:month.endJD+1;
+    const nextJD=nextMonth?nextMonth.startJD+5:month.endJD;
     state.focusJD=nextJD;
     const newHY=getCurrentHYForDate(nextJD,state.hemisphere);
     if(newHY!==state.heathenYear){state.heathenYear=newHY;state.cachedData=null;populateYearSelect()}
@@ -909,7 +915,7 @@ function renderYearView(data){
     const cls=month.intercalary?'intercalary-month':(month.season==='winter'?'winter-month':'summer-month');
     card.className=`year-month-card ${cls}`;
 
-    const monthLength=Math.round(month.endJD-month.startJD);
+    const monthLength=month.length;
     const startDOW=jdDow(month.startJD);
     const seasonTag=month.intercalary?'intercalary':month.season;
     const seasonLabel=month.intercalary?'Intercalary':(month.season==='winter'?'Winter Half':'Summer Half');
@@ -990,7 +996,7 @@ function updateBlotsStrip(data){
     const chip=document.createElement('div');
     chip.className='blot-chip';
     chip.innerHTML=`<span class="blot-chip-name">${b.name}</span><span class="blot-chip-date">${fmtGreg(b.jd)}</span>`;
-    chip.addEventListener('click',()=>{state.focusJD=b.jd;setView('day')});
+    chip.addEventListener('click',()=>{state.focusJD=civilMidnight(b.jd);setView('day')});
     strip.appendChild(chip);
   }
 }
@@ -1049,7 +1055,7 @@ function handleNext(){
   else if(state.view==='month'){
     const data=state.cachedData||computeHeathenYear(state.heathenYear,state.hemisphere);
     const m=findMonthForJD(state.focusJD,data);
-    const nextJD=m?m.endJD+1:state.focusJD+30;
+    const nextJD=m?m.endJD:state.focusJD+30;
     state.focusJD=nextJD;
     const newHY=getCurrentHYForDate(nextJD,state.hemisphere);
     if(newHY!==state.heathenYear){state.heathenYear=newHY;state.cachedData=null;populateYearSelect()}
