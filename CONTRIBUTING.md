@@ -11,10 +11,10 @@ This is the public website for Drengskapr Viking Spirit. The live site is [www.d
 3. Make the change on that branch.
 4. Open a pull request into `main`.
 5. Wait for the automatic checks to finish. Fix anything that fails.
-6. Review the screenshots from the check run.
+6. Review the Cloudflare preview link that Cloudflare posts on the pull request.
 7. Merge the pull request only after the checks pass and the change looks right.
 
-After a pull request is merged, GitHub Actions publishes the site to GitHub Pages. There is no separate upload step.
+After a pull request is merged, GitHub Actions publishes the site to GitHub Pages. There is no separate upload step. Cloudflare is used only for pull request previews.
 
 ## What the checks do
 
@@ -26,16 +26,37 @@ Each pull request into `main` runs the **Site checks** workflow:
 - **Accessibility check** scans the main pages with axe. Existing color contrast issues are listed in [docs/a11y-baseline.md](docs/a11y-baseline.md) and are deferred to the later design refresh. New accessibility problems of other kinds fail the run.
 - **Screenshots** captures desktop and mobile images of each page.
 
-The site is plain HTML, CSS, and JavaScript. There is no build step.
+The public pages are plain HTML, CSS, and JavaScript. Cloudflare preview builds copy those public files into `dist/` before upload. Repository notes, workflow files, and check config stay out of that folder.
 
-## How to see the screenshots
+## How to review a pull request
 
 1. Open the pull request on GitHub.
-2. Open the **Checks** tab, or the **Site checks** run.
-3. In the run summary, download the **page-screenshots** artifact.
-4. Compare the desktop and mobile images with the current live pages.
+2. Wait for **Site checks** to pass.
+3. Open the Cloudflare preview link in the pull request comment from Cloudflare.
+4. Click through the pages and compare them with the current live site.
 
-There is no separate preview host. The screenshots are the visual review.
+If the Cloudflare comment is missing, or the preview URL does not load, use the screenshots as a fallback:
+
+1. Open the **Checks** tab, or the **Site checks** run.
+2. In the run summary, download the **page-screenshots** artifact.
+3. Compare the desktop and mobile images with the current live pages.
+
+## Cloudflare preview builds
+
+Production hosting stays on GitHub Pages. The Cloudflare Worker named `drengskapr-site` is only for pull request previews. Do not attach the public custom domain to that Worker.
+
+Workers Builds settings for that Worker:
+
+- Root directory: `/` (repository root; leave the path empty if the dashboard treats blank as root)
+- Build command: `npm run build`
+- Deploy command for `main`: `npx wrangler deploy`
+- Non-production branch deploy command: `npx wrangler versions upload`
+- Production branch: `main`
+- Builds for non-production branches must be enabled
+
+The production `workers.dev` URL stays disabled. Review uses the version preview URL from `npx wrangler versions upload`. Keep Version URLs enabled so those preview links work.
+
+Connect the repository from the Worker in the Cloudflare dashboard under **Settings**, then **Build**, then **Connect to Git**. After that connection is saved, each pull request should get a Cloudflare comment with the preview URL.
 
 ## Rules for people and AI tools
 
@@ -43,7 +64,7 @@ There is no separate preview host. The screenshots are the visual review.
 - Do not merge a pull request that has failing checks.
 - Other AI tools must also work on a branch and open a pull request. They must not publish by writing straight to `main`.
 - Keep the `CNAME` file. It must stay `www.drengskaprvikingspirit.com`.
-- Do not put repository-only files on the public site. README, contributing notes, workflow files, and check config stay out of the published Pages artifact.
+- Do not put repository-only files on the public site. README, contributing notes, workflow files, and check config stay out of the published Pages artifact and out of the Cloudflare preview upload.
 
 ## After merge
 
