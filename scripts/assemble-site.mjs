@@ -27,12 +27,25 @@ for (const name of htmlFiles) {
 
 cpSync(path.join(root, "assets"), path.join(dest, "assets"), { recursive: true });
 
+const calendarAppSrc = path.join(root, "calendar-app");
+const calendarAppIndex = path.join(calendarAppSrc, "index.html");
+if (!existsSync(calendarAppIndex)) {
+  console.error("calendar-app/index.html is missing.");
+  process.exit(1);
+}
+cpSync(calendarAppSrc, path.join(dest, "calendar-app"), { recursive: true });
+
 if (includeCname) {
   cpSync(path.join(root, "CNAME"), path.join(dest, "CNAME"));
 }
 
 if (!existsSync(path.join(dest, "index.html"))) {
   console.error("Assembled site is missing index.html.");
+  process.exit(1);
+}
+
+if (!existsSync(path.join(dest, "calendar-app", "index.html"))) {
+  console.error("Assembled site is missing calendar-app/index.html.");
   process.exit(1);
 }
 

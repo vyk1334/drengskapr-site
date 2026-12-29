@@ -26,7 +26,7 @@ Each pull request into `main` runs the **Site checks** workflow:
 - **Accessibility check** scans the main pages with axe, including color contrast. Remaining notes are listed in [docs/a11y-baseline.md](docs/a11y-baseline.md). Accessibility problems fail the run.
 - **Screenshots** captures desktop and mobile images of each page.
 
-The public pages are plain HTML, CSS, and JavaScript. Cloudflare preview builds copy those public files into `dist/` before upload. Repository notes, workflow files, and check config stay out of that folder.
+The public pages are plain HTML, CSS, and JavaScript. The Heathen Calendar PWA beta is committed as built files in `calendar-app/` and is served at `/calendar-app/`. Cloudflare preview builds copy those public files into `dist/` before upload. Repository notes, workflow files, and check config stay out of that folder.
 
 ## How to review a pull request
 

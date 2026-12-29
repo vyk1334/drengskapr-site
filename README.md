@@ -13,6 +13,7 @@ Static HTML/CSS/JS site for [Drengskapr Viking Spirit](https://www.drengskaprvik
 ├── contact.html            # Contact Us
 ├── heathen-calendar-v1.html  # The Heathen Lunisolar Calendar app
 ├── heathen-calendar-about.html  # Calendar About and FAQ
+├── calendar-app/           # Built Heathen Calendar PWA beta
 ├── CNAME                   # Custom domain for GitHub Pages
 ├── assets/
 │   ├── style.css           # Shared styles and theme tokens
@@ -34,9 +35,9 @@ Static HTML/CSS/JS site for [Drengskapr Viking Spirit](https://www.drengskaprvik
 
 ## Deployment
 
-GitHub Actions publishes the site to GitHub Pages when a change is merged to `main`. The published files are the HTML pages, `assets/`, and `CNAME`. Repository notes and workflow files are not part of the public site.
+GitHub Actions publishes the site to GitHub Pages when a change is merged to `main`. The published files are the HTML pages, `assets/`, `calendar-app/`, and `CNAME`. Repository notes and workflow files are not part of the public site.
 
-Cloudflare Workers Builds can publish a preview of each pull request. Those previews use the same public HTML pages and `assets/`. Production traffic stays on GitHub Pages. See [CONTRIBUTING.md](CONTRIBUTING.md) for review steps and Workers Builds settings.
+Cloudflare Workers Builds can publish a preview of each pull request. Those previews use the same public HTML pages, `assets/`, and `calendar-app/`. Production traffic stays on GitHub Pages. See [CONTRIBUTING.md](CONTRIBUTING.md) for review steps and Workers Builds settings.
 
 The custom domain remains `www.drengskaprvikingspirit.com`. Keep the `CNAME` file in the repository root.
 
@@ -62,7 +63,8 @@ This site does not publish an email address and does not use a message form. Vis
 
 ## Notes
 - The public site is plain HTML, CSS, and JS. Local viewing needs no compile step.
-- Cloudflare preview builds run `npm run build`, which copies the public files into `dist/`.
+- Cloudflare preview builds run `npm run build`, which copies the public files into `dist/`, including `calendar-app/`.
+- `calendar-app/` holds the built Heathen Calendar PWA beta from `vyk1334/heathen-calendar-app` at commit `ffc906a`. It is served at `/calendar-app/`.
 - All social links are live and correct
 - Copyright year auto-updates via JS
 - `heathen-calendar-v1.html` is the standalone calendar app
