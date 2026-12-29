@@ -20,6 +20,7 @@ Static HTML/CSS/JS site for [Drengskapr Viking Spirit](https://www.drengskaprvik
 │   ├── books.js            # Book and store listings
 │   ├── store.js            # Renders the books page from books.js
 │   ├── calendar-theme.css  # Calendar page colors only
+│   ├── heathen-engine.js   # Shared Heathen calendar engine
 │   └── books/              # Book cover images
 ├── CONTRIBUTING.md         # Branch and pull request workflow
 ├── wrangler.jsonc          # Cloudflare preview Worker config
@@ -65,6 +66,7 @@ This site does not publish an email address and does not use a message form. Vis
 - All social links are live and correct
 - Copyright year auto-updates via JS
 - `heathen-calendar-v1.html` is the standalone calendar app
+- `assets/heathen-engine.js` holds the shared calendar engine used by the page and by `npm test`
 - Theme choice follows the visitor system setting until they use the header toggle. The choice is stored in `localStorage`.
 
 ## Copyright
