@@ -1,0 +1,21 @@
+{
+  "defaults": {
+    "timeout": 60000,
+    "wait": 2000,
+    "runners": ["axe"],
+    "standard": "WCAG2AA",
+    "ignore": ["color-contrast"],
+    "chromeLaunchConfig": {
+      "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+    }
+  },
+  "urls": [
+    "http://127.0.0.1:4173/index.html",
+    "http://127.0.0.1:4173/store.html",
+    "http://127.0.0.1:4173/calendar.html",
+    "http://127.0.0.1:4173/about.html",
+    "http://127.0.0.1:4173/contact.html",
+    "http://127.0.0.1:4173/heathen-calendar-v1.html",
+    "http://127.0.0.1:4173/heathen-calendar-about.html"
+  ]
+}
