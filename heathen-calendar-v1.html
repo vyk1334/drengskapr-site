@@ -398,15 +398,15 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
     flex-direction:column!important;
     gap:.5mm!important;
   }
-  .event-tag{
+  /* Override the theme font size on paper and keep long observances readable. */
+  .cal-grid .event-tag{
     font-family:'Cinzel',serif!important;
-    font-size:5pt!important;
+    font-size:8pt!important;
     letter-spacing:.04em!important;
     padding:.4mm 1mm!important;
     border-radius:1pt!important;
-    white-space:nowrap!important;
-    overflow:hidden!important;
-    text-overflow:ellipsis!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere;
     text-transform:uppercase!important;
     display:block!important;
   }
@@ -437,13 +437,16 @@ button.tbtn:disabled:hover{background:#1e160a;border-color:var(--gold);color:var
 button.cal-cell {
   appearance:none; border-top:0; border-left:0;
   display:flex; flex-direction:column; text-align:left; font:inherit;
-  color:inherit; cursor:pointer; min-width:0;
+  color:inherit; cursor:pointer;
 }
+button.month-name{appearance:none;background:none;border:0;text-align:inherit;cursor:pointer}
+button.month-name:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px}
 .cal-cell:focus-visible,.blot-chip:focus-visible{outline:2px solid var(--color-focus);outline-offset:-3px}
 button.blot-chip{background:none;border:0;font:inherit}
 .cal-cell .cell-events{width:100%}
 .compact-label,.event-mark,.event-key{display:none}
 @media screen {
+  button.cal-cell{min-width:0}
   .dow-row,.cal-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
   .cal-grid .event-tag{white-space:normal;overflow-wrap:anywhere}
   .cal-cell.today{box-shadow:inset 0 0 0 2px var(--gold)}
@@ -825,6 +828,9 @@ function renderMonthView(data,focusJD){
   const totalMonths=data.yearMonths.length;
   const prevMonth=data.yearMonths[monthPos-2]||null;
   const nextMonth=data.yearMonths[monthPos]||null;
+  // Keep the short visible labels, but announce destinations across year boundaries.
+  const prevDestination=prevMonth ?? computeHeathenYear(data.gregorianYear-1,data.hemisphere).yearMonths.at(-1);
+  const nextDestination=nextMonth ?? computeHeathenYear(data.gregorianYear+1,data.hemisphere).yearMonths[0];
   const prevLabel=prevMonth?`◂ ${prevMonth.name}`:'◂ Prev';
   const nextLabel=nextMonth?`${nextMonth.name} ▸`:'Next ▸';
   const endYear=jdToDate(data.yearMonths[totalMonths-1].endJD).year;
@@ -847,9 +853,9 @@ function renderMonthView(data,focusJD){
     </div>
     ${eventKey()}
     <div class="month-nav" style="display:flex;justify-content:space-between;margin-top:.75rem;gap:.5rem">
-      <button class="tbtn" id="month-prev-btn" aria-label="Previous month${prevMonth?': '+prevMonth.name:''}"><span class="long-label">${prevLabel}</span><span class="compact-label">◂ Prev</span></button>
+      <button class="tbtn" id="month-prev-btn" aria-label="Previous month: ${prevDestination.name}"><span class="long-label">${prevLabel}</span><span class="compact-label">◂ Prev</span></button>
       <button class="tbtn accent" id="month-today-btn" style="display:${(todayJDV>=month.startJD&&todayJDV<month.endJD)?'none':'block'}"><span class="long-label">↩ </span>Current Month</button>
-      <button class="tbtn" id="month-next-btn" aria-label="Next month${nextMonth?': '+nextMonth.name:''}"><span class="long-label">${nextLabel}</span><span class="compact-label">Next ▸</span></button>
+      <button class="tbtn" id="month-next-btn" aria-label="Next month: ${nextDestination.name}"><span class="long-label">${nextLabel}</span><span class="compact-label">Next ▸</span></button>
     </div>
   `;
   wrap.querySelector('#month-grid').addEventListener('click',e=>{
@@ -1038,7 +1044,7 @@ function renderYearView(data){
     const cellsHTML=calendarCells(month,data,todayJDV);
     card.innerHTML=`
       <div class="month-header">
-        <div><div class="month-name">${month.name}<sup>${month.meaning}</sup></div></div>
+        <button type="button" class="month-name" aria-label="${month.name}, ${month.meaning}, open month">${month.name}<sup>${month.meaning}</sup></button>
         <div class="month-meta">
           <div class="month-greg-range">${gregStart} – ${gregEnd}</div>
           <div class="month-season-tag ${seasonTag}">${seasonLabel}</div>
