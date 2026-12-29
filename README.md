@@ -18,6 +18,8 @@ Static HTML/CSS/JS site for [Drengskapr Viking Spirit](https://www.drengskaprvik
 │   ├── style.css           # Shared styles
 │   └── main.js             # Shared JS (nav, scroll reveal)
 ├── CONTRIBUTING.md         # Branch and pull request workflow
+├── wrangler.jsonc          # Cloudflare preview Worker config
+├── scripts/                # Copies public files for Pages and Cloudflare
 └── README.md
 ```
 
@@ -28,6 +30,8 @@ Static HTML/CSS/JS site for [Drengskapr Viking Spirit](https://www.drengskaprvik
 ## Deployment
 
 GitHub Actions publishes the site to GitHub Pages when a change is merged to `main`. The published files are the HTML pages, `assets/`, and `CNAME`. Repository notes and workflow files are not part of the public site.
+
+Cloudflare Workers Builds can publish a preview of each pull request. Those previews use the same public HTML pages and `assets/`. Production traffic stays on GitHub Pages. See [CONTRIBUTING.md](CONTRIBUTING.md) for review steps and Workers Builds settings.
 
 The custom domain remains `www.drengskaprvikingspirit.com`. Keep the `CNAME` file in the repository root.
 
@@ -47,7 +51,8 @@ The contact form currently shows a success message client-side only. To make it 
 - **EmailJS**: Use the EmailJS SDK to send directly from the browser
 
 ## Notes
-- No build step required. The site is plain HTML, CSS, and JS.
+- The public site is plain HTML, CSS, and JS. Local viewing needs no compile step.
+- Cloudflare preview builds run `npm run build`, which copies the public files into `dist/`.
 - All social links are live and correct
 - Copyright year auto-updates via JS
 - `heathen-calendar-v1.html` is the standalone calendar app (self-contained)

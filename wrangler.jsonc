@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "drengskapr-site",
+  // Static assets only. Production stays on GitHub Pages.
+  "compatibility_date": "2026-12-29",
+  // Keep the production workers.dev URL off. Version preview URLs stay on.
+  "workers_dev": false,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    // Default HTML handling: / serves index.html, and /about.html still resolves.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
