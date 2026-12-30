@@ -2,5 +2,5 @@ Heathen Calendar web beta
 
 Built from https://github.com/vyk1334/heathen-calendar-app
 Source branch: main
-Source commit: eaaa15d9eb8316dafbcc0811be2277f1ac064922
+Source commit: 7e0b5b5165682e8b6620dcbf3e97513d5df54513
 Build command: CALENDAR_BASE=/calendar-app/ npm run build
