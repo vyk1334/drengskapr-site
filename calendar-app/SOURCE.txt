@@ -1,6 +1,6 @@
 Heathen Calendar web beta
 
 Built from https://github.com/vyk1334/heathen-calendar-app
-Source branch: main
-Source commit: eaaa15d9eb8316dafbcc0811be2277f1ac064922
+Source branch: feat/nav-buttons-polish
+Source commit: 526f7ba22656a1b9ea855d044de1778815271347
 Build command: CALENDAR_BASE=/calendar-app/ npm run build
