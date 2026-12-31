@@ -1,4 +1,4 @@
-const CACHE = "heathen-calendar-v5";
+const CACHE = "heathen-calendar-v6";
 const BASE = new URL("./", self.location).pathname;
 
 self.addEventListener("install", (event) => {
